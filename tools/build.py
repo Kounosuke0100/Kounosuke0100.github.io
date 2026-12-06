@@ -22,13 +22,10 @@ def ver(rel):
 MANIFEST = json.loads((ROOT / "assets/img/manifest.json").read_text(encoding="utf-8"))
 SITE_TITLE = f"{PROFILE['name']} | Portfolio"
 GUIDE_SIZES = json.loads((ROOT / "assets/img/guide/sizes.json").read_text(encoding="utf-8"))
-# 作品ページの各節に立つ案内役：(イラスト, 吹き出し)
+# 作品ページの各節に立つ案内役：(イラスト, 吹き出し)。多すぎると読みにくいので節の半分ほどに留める
 CASE_GUIDES = {
     "background": ("person-worried", "紙とLINEで回すのは<br>大変だったんです…"),
-    "role": ("person-fist", "ここを担当しました！"),
-    "tech": ("otter-shell", "しくみは<br>こうなってます"),
     "screens": ("penguin-wow", "ログインの先も<br>ぜんぶ見られる！"),
-    "challenges": ("person-thinking", "いちばん<br>悩んだところ"),
     "outcome": ("penguin-hooray", "できた！"),
 }
 
@@ -137,7 +134,6 @@ def page(title, body, depth=0, desc="", index=False):
 {body}
 </main>
 <footer class="site-footer">
-{guide("otter-sleep" if index else "penguin-sleep", "", "footer", up)}
 <p>掲載しているスクリーンショットは、各アプリを手元で起動し、架空のダミーデータで撮影したものです。実在の人物・団体の個人情報は含みません。</p>
 <p>© {e(PROFILE['name_en'])}</p>
 </footer>
@@ -283,7 +279,7 @@ def build_index():
 </div>
 </section>
 
-<div class="stats-wrap"><ul class="stats">{stats_html}</ul>{guide("penguin-hooray", "", "stats")}</div>
+<ul class="stats">{stats_html}</ul>
 
 <section id="works" class="sec">
 {sec_head('01', '作品', e(PROFILE['works_lead']), aside=guide("otter-wave", "気になるノートを<br>ひらいてみてね", "head"))}
@@ -296,7 +292,6 @@ def build_index():
 <div class="nc-top"><span class="scrib">HELLO</span><br><span>{e(PROFILE['name_card_top'])}</span></div>
 <div class="nc-body"><p class="nc-name">{e(PROFILE['name'])}</p><p class="hand">{e(PROFILE['grade'])}</p></div>
 </div>
-{guide("person-wink", "わたしのこと、<br>少しだけ。", "about", side="right")}
 </div>
 <div class="about-text">
 {sec_head('02', 'わたしのこと')}
@@ -306,7 +301,7 @@ def build_index():
 </section>
 
 <section id="skills" class="sec">
-{sec_head('03', '持ちもの（技術）', e(SKILLS_LEAD), aside=guide("person-smile", "自分で書けるのは一番上。<br>ほかは AI と相談しながら", "head"))}
+{sec_head('03', '持ちもの（技術）', e(SKILLS_LEAD))}
 <ul class="skill-list">{skills}</ul>
 </section>
 
@@ -344,7 +339,7 @@ def build_index():
 {sec_head('04', 'お便りはこちら')}
 <p class="hand contact-lead">{e(PROFILE['contact_lead'])}</p>
 <div class="actions">{''.join(contact)}</div>
-{guide("otter-hi", "", "post-a")}{guide("penguin-wave", "お便り、<br>まってます！", "post-b", side="right")}
+{guide("penguin-wave", "お便り、<br>まってます！", "post-b", side="right")}
 </div>
 </section>"""
     (ROOT / "index.html").write_text(page(SITE_TITLE, body, 0, PROFILE["summary"], index=True), encoding="utf-8")
