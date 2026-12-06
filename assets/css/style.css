@@ -491,13 +491,13 @@ h2, h3 { font-family: var(--f-body); }
 .guide { display: flex; align-items: flex-end; gap: 2px; pointer-events: none; user-select: none; }
 .guide img { display: block; width: auto; height: 140px; flex: none; }
 .g-otter img, .g-penguin img { height: 108px; }
-.bubble { position: relative; flex: none; align-self: flex-start; margin-top: 4px; padding: 8px 14px; background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 3px 3px 0 var(--ink); font-size: 14px; line-height: 1.55; white-space: nowrap; transform: rotate(-2deg); }
+.bubble { position: relative; flex: none; align-self: flex-start; margin-top: 4px; padding: 8px 14px; background: var(--surface); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 3px 3px 0 var(--ink); font-size: 14px; line-height: 1.55; white-space: nowrap; transform: rotate(-2deg); }
 .bubble::before, .bubble::after { content: ""; position: absolute; top: 18px; border: 9px solid transparent; }
 .say-left .bubble::before { right: -19px; border-left-color: var(--ink); }
-.say-left .bubble::after { right: -15px; border-left-color: #fff; }
+.say-left .bubble::after { right: -15px; border-left-color: var(--surface); }
 .say-right .bubble { transform: rotate(2deg); }
 .say-right .bubble::before { left: -19px; border-right-color: var(--ink); }
-.say-right .bubble::after { left: -15px; border-right-color: #fff; }
+.say-right .bubble::after { left: -15px; border-right-color: var(--surface); }
 
 .g-head { margin: -24px 0 -40px auto; }
 .g-hero { margin-top: 26px; }
