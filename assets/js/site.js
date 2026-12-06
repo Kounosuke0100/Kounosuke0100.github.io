@@ -87,9 +87,9 @@
   set('year', String(d.getFullYear()));
 })();
 
-// 手描きの下線・丸囲み：画面に入ったら描く（動きを減らす設定では CSS 側が最初から描かれた状態にする）
+// 手描きの下線・丸囲みと案内役のイラスト：画面に入ったら描く／登場させる（動きを減らす設定では CSS 側が最初から描かれた状態にする）
 (() => {
-  const lines = [...document.querySelectorAll('.scribble')];
+  const lines = [...document.querySelectorAll('.scribble, .guide')];
   if (!lines.length) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) {

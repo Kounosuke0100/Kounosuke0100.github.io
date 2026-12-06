@@ -21,6 +21,25 @@ def ver(rel):
     return format(zlib.crc32((ROOT / rel).read_bytes()), "08x")
 MANIFEST = json.loads((ROOT / "assets/img/manifest.json").read_text(encoding="utf-8"))
 SITE_TITLE = f"{PROFILE['name']} | Portfolio"
+GUIDE_SIZES = json.loads((ROOT / "assets/img/guide/sizes.json").read_text(encoding="utf-8"))
+# 作品ページの各節に立つ案内役：(イラスト, 吹き出し)。多すぎると読みにくいので節の半分ほどに留める
+CASE_GUIDES = {
+    "background": ("person-worried", "紙とLINEで回すのは<br>大変だったんです…"),
+    "screens": ("penguin-wow", "ログインの先も<br>ぜんぶ見られる！"),
+    "outcome": ("penguin-hooray", "できた！"),
+}
+
+
+def guide(name, say, where, up="", side="left"):
+    """ページの案内役（人物・カワウソ・ペンギン）。飾りなので読み上げない。
+    side：吹き出しをイラストの左右どちらに置くか。"""
+    m = GUIDE_SIZES[name]
+    kind = name.split("-")[0]
+    bubble = f'<span class="bubble hand">{say}</span>' if say else ""
+    img = (f'<img src="{up}assets/img/guide/{name}.webp" alt="" width="{m["w"]}" height="{m["h"]}" '
+           f'loading="lazy" decoding="async">')
+    inner = bubble + img if side == "left" else img + bubble
+    return f'<span class="guide g-{kind} g-{where} say-{side}" aria-hidden="true">{inner}</span>'
 
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -164,10 +183,10 @@ def collage(w, up):
     return f'<div class="collage">{"".join(items)}</div>'
 
 
-def sec_head(no, ja, lead="", tag="h2"):
+def sec_head(no, ja, lead="", tag="h2", aside=""):
     lead_html = f'<p class="sec-lead hand">{lead}</p>' if lead else ""
     return (f'<div class="sec-head"><span class="no scrib" aria-hidden="true">{CIRCLE_SVG}<span>{no}</span></span>'
-            f'<{tag}>{h2_jit(ja)}</{tag}>{lead_html}</div>')
+            f'<{tag}>{h2_jit(ja)}</{tag}>{lead_html}{aside}</div>')
 
 
 def tags(w):
@@ -251,6 +270,7 @@ def build_index():
 {UNDERLINE_SVG}
 <p class="hero-lead">{e(PROFILE['summary'])}</p>
 <div class="actions"><a class="btn" href="#works">作品を見る<span aria-hidden="true">↓</span></a><a class="btn ghost" href="{e(PROFILE['github'])}">GitHub<span aria-hidden="true">↗</span></a></div>
+{guide("person-hello", "はじめまして！<br>このノートを案内します", "hero", side="right")}
 </div>
 <div class="hero-collage">
 <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
@@ -262,14 +282,16 @@ def build_index():
 <ul class="stats">{stats_html}</ul>
 
 <section id="works" class="sec">
-{sec_head('01', '作品', e(PROFILE['works_lead']))}
+{sec_head('01', '作品', e(PROFILE['works_lead']), aside=guide("otter-wave", "気になるノートを<br>ひらいてみてね", "head"))}
 <ol class="cards">{''.join(cards)}</ol>
 </section>
 
 <section id="about" class="sec about">
+<div class="about-side">
 <div class="name-card">
 <div class="nc-top"><span class="scrib">HELLO</span><br><span>{e(PROFILE['name_card_top'])}</span></div>
 <div class="nc-body"><p class="nc-name">{e(PROFILE['name'])}</p><p class="hand">{e(PROFILE['grade'])}</p></div>
+</div>
 </div>
 <div class="about-text">
 {sec_head('02', 'わたしのこと')}
@@ -317,6 +339,7 @@ def build_index():
 {sec_head('04', 'お便りはこちら')}
 <p class="hand contact-lead">{e(PROFILE['contact_lead'])}</p>
 <div class="actions">{''.join(contact)}</div>
+{guide("penguin-wave", "お便り、<br>まってます！", "post-b", side="right")}
 </div>
 </section>"""
     (ROOT / "index.html").write_text(page(SITE_TITLE, body, 0, PROFILE["summary"], index=True), encoding="utf-8")
@@ -403,7 +426,9 @@ def build_work(i, w):
     photos = polaroid(w, pc, "w1", up) + (polaroid(w, sp, "w2", up) if sp else "")
 
     def case_sec(sid, n, ja, inner, lead=""):
-        return f'<section id="{sid}" class="case-sec">{sec_head(f"{n:02d}", ja, lead)}{inner}</section>'
+        g = CASE_GUIDES.get(sid)
+        aside = guide(g[0], g[1], "head", up) if g else ""
+        return f'<section id="{sid}" class="case-sec">{sec_head(f"{n:02d}", ja, lead, aside=aside)}{inner}</section>'
 
     body = f"""<article class="work-layout">
 <div class="notebook">
