@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tetra | Kounosuke</title>
+<meta name="description" content="大学サークルの「予定・出欠・タスク・経費申請・部員名簿」をひとつにまとめた、スマホ前提の PWA。7段階のロールで見える範囲と操作を制御します。">
+<meta property="og:title" content="Tetra | Kounosuke">
+<meta property="og:description" content="大学サークルの「予定・出欠・タスク・経費申請・部員名簿」をひとつにまとめた、スマホ前提の PWA。7段階のロールで見える範囲と操作を制御します。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">Kounosuke</a>
+<nav class="site-nav" aria-label="サイト内"><a href="../index.html#works">Works</a><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<section class="work-hero"><div class="wrap">
+<p class="eyebrow">サークル運営ポータル（予定・出欠・タスク・経費精算・名簿）</p>
+<h1>Tetra</h1>
+<p class="lead">大学サークルの「予定・出欠・タスク・経費申請・部員名簿」をひとつにまとめた、スマホ前提の PWA。7段階のロールで見える範囲と操作を制御します。</p>
+<ul class="tags"><li>Next.js</li><li>React 19</li><li>TypeScript</li><li>Firebase</li><li>Firestore Rules</li><li>Vitest</li></ul>
+<dl class="meta"><div><dt>形態</dt><dd>チーム開発（3名）</dd></div><div><dt>期間</dt><dd>2026年8月〜11月</dd></div><div><dt>利用者</dt><dd>大学サークルの部員（代表・会計・幹部・一般部員・卒業生・ゲスト）</dd></div><div><dt>規模</dt><dd>コミット 約140・TypeScript 約3.5万行</dd></div><div><dt>コード</dt><dd>非公開（団体のリポジトリのため）。面接時に画面共有で説明できます</dd></div></dl>
+<ul class="toc"><li><a href="#background">背景と課題</a></li><li><a href="#role">担当</a></li><li><a href="#tech">技術と構成</a></li><li><a href="#screens">画面構成</a></li><li><a href="#challenges">工夫した点</a></li><li><a href="#outcome">成果</a></li></ul>
+</div></section>
+
+<section id="background" style="padding-top:24px"><div class="wrap grid g2">
+<div class="prose"><p class="eyebrow">Background</p><h2>背景と課題</h2><p>サークルの予定は LINE、出欠はアンケート、経費の立替はレシートの手渡しと口頭確認で管理していて、「誰が出欠を出していないか」「承認された経費が実際に精算されたか」が追えない状態でした。</p><p>そこで、カレンダーの日付をタップするとその場で出欠を回答でき、経費は申請からお金の受け渡しまでを状態として持つアプリにしました。部員の個人情報（連絡先）も扱うため、権限設計を最初に固めることを重視しました。</p></div>
+<div id="role" class="prose"><p class="eyebrow">My role</p><h2>担当したこと</h2><ul><li>権限マトリクス（7ロール × 操作）の設計と、UI・API・Firestore Security Rules への反映</li><li>経費精算の状態機械（5段階）と内部統制ルールの実装</li><li>Security Rules のテスト（Firebase Emulator）</li><li>※ 担当範囲の詳細はチームでの分担に合わせて記載してください</li></ul></div>
+</div></section>
+
+<section id="tech"><div class="wrap">
+<p class="eyebrow">Tech</p>
+<h2>技術スタックと構成</h2>
+<div class="card arch" role="img" aria-label="システム構成図"><div class="node"><b>部員のスマホ（PWA）</b><span>Next.js / React</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Firebase Auth</b><span>招待コード制の登録</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Next.js API</b><span>ロール変更・招待検証・経費の状態遷移（Admin SDK）</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Firestore / Storage</b><span>Security Rules で権限を強制</span></div></div>
+<div class="card" style="margin-top:20px;padding:8px 16px;overflow-x:auto"><table class="stack"><tr><th>フロント</th><td>Next.js（App Router）/ React 19 / TypeScript / Tailwind CSS / Radix UI / react-hook-form + Zod</td></tr><tr><th>認証</th><td>Firebase Authentication（メール + パスワード、招待コード制）</td></tr><tr><th>データ</th><td>Cloud Firestore（リアルタイム購読）、Cloud Storage（レシート画像を圧縮して保存）</td></tr><tr><th>権限</th><td>Firestore Security Rules + サーバー側 API（Admin SDK）で二重に検証</td></tr><tr><th>出力</th><td>経費の年度レポート・CSV、名簿の Excel 出力、Google ドライブへの自動バックアップ</td></tr><tr><th>テスト</th><td>Vitest（経費の状態機械）、Security Rules のテスト（Emulator）</td></tr></table></div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+<p class="eyebrow">Screens</p>
+<h2>画面構成（全 22 画面）</h2>
+<p class="note">ログインが必要なアプリのため、手元で起動して<b>架空のダミーデータ</b>で撮影しました。画像を押すと拡大し、← → キーで前後の画面に移れます。</p>
+<div style="margin-top:20px"><nav class="card sitemap" aria-label="画面構成"><ul><li><a class="group" href="#g0">ログイン・登録</a><span class="path">/login, /signup</span><ul><li><a href="#s-login">ログイン</a></li><li><a href="#s-signup">招待コードで登録</a></li></ul></li><li><a class="group" href="#g1">ホーム・カレンダー</a><span class="path">/, /calendar</span><ul><li><a href="#s-p-home">ホーム</a></li><li><a href="#s-p-calendar">カレンダー</a></li><li><a href="#s-p-calendar-new">予定の作成</a></li><li><a href="#s-pc-calendar">カレンダー（PC）</a><span class="badge">PC</span></li></ul></li><li><a class="group" href="#g2">タスク</a><span class="path">/tasks, /tasks/[id]</span><ul><li><a href="#s-p-tasks">タスク一覧</a></li><li><a href="#s-p-task-detail">タスクの詳細</a></li></ul></li><li><a class="group" href="#g3">経費精算（5段階の承認フロー）</a><span class="path">/expenses, /expenses/new, /expenses/[id], /expenses/report</span><ul><li><a href="#s-p-expenses">経費一覧（代表者）</a></li><li><a href="#s-acc-expenses">経費一覧（会計担当）</a></li><li><a href="#s-mem-expenses">経費一覧（一般部員）</a></li><li><a href="#s-p-expense-new">経費の申請</a></li><li><a href="#s-p-expense-detail">経費の詳細（代表者）</a></li><li><a href="#s-acc-expense-detail">経費の詳細（会計担当）</a></li><li><a href="#s-p-expense-report">年度レポート</a></li></ul></li><li><a class="group" href="#g4">部員・プロジェクト</a><span class="path">/members, /members/roster, /members/manage, /members/projects/[id]</span><ul><li><a href="#s-p-members">プロジェクト一覧</a></li><li><a href="#s-p-roster">部員名簿（代表者）</a></li><li><a href="#s-mem-roster">部員名簿（一般部員）</a></li><li><a href="#s-pc-roster">部員名簿（PC）</a><span class="badge">PC</span></li><li><a href="#s-p-project">プロジェクト</a></li><li><a href="#s-p-members-manage">部員の管理</a></li></ul></li><li><a class="group" href="#g5">設定</a><span class="path">/settings</span><ul><li><a href="#s-p-settings">設定</a></li></ul></li></ul></nav></div>
+<div class="screen-group" id="g0"><h3>ログイン・登録</h3><p>部外者が登録できないよう、招待コードを持っている人だけがアカウントを作れます。</p><div class="shots"><figure class="shot" id="s-login">
+<button type="button" data-full="../assets/img/tetra/login.webp" data-device="sp" data-caption="ログイン：メールアドレスとパスワード。" aria-label="ログインを拡大"><img src="../assets/img/tetra/login.webp" alt="ログイン" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>ログイン</b><span>メールアドレスとパスワード。</span></figcaption></figure><figure class="shot" id="s-signup">
+<button type="button" data-full="../assets/img/tetra/signup.webp" data-device="sp" data-caption="招待コードで登録：招待コード・氏名・フリガナ・学籍番号を入力。コードに紐づいたロールで登録されます。" aria-label="招待コードで登録を拡大"><img src="../assets/img/tetra/signup.webp" alt="招待コードで登録" width="780" height="1962" loading="lazy" decoding="async"></button>
+<figcaption><b>招待コードで登録</b><span>招待コード・氏名・フリガナ・学籍番号を入力。コードに紐づいたロールで登録されます。</span></figcaption></figure></div></div><div class="screen-group" id="g1"><h3>ホーム・カレンダー</h3><p>画面いっぱいの月表示。日付をタップするとその日の予定がシートで開き、その場で出欠を回答できます。</p><div class="shots"><figure class="shot" id="s-p-home">
+<button type="button" data-full="../assets/img/tetra/p-home.webp" data-device="sp" data-caption="ホーム：今日の予定・出欠の未回答・自分のタスク・承認待ちの経費をまとめて表示。" aria-label="ホームを拡大"><img src="../assets/img/tetra/p-home.webp" alt="ホーム" width="780" height="3036" loading="lazy" decoding="async"></button>
+<figcaption><b>ホーム</b><span>今日の予定・出欠の未回答・自分のタスク・承認待ちの経費をまとめて表示。</span></figcaption></figure><figure class="shot" id="s-p-calendar">
+<button type="button" data-full="../assets/img/tetra/p-calendar.webp" data-device="sp" data-caption="カレンダー：月表示。予定の種別で色分けし、マイタスクも重ねて表示。" aria-label="カレンダーを拡大"><img src="../assets/img/tetra/p-calendar.webp" alt="カレンダー" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>カレンダー</b><span>月表示。予定の種別で色分けし、マイタスクも重ねて表示。</span></figcaption></figure><figure class="shot" id="s-p-calendar-new">
+<button type="button" data-full="../assets/img/tetra/p-calendar-new.webp" data-device="sp" data-caption="予定の作成：公開範囲（自分のみ／部内／公開）・出欠の要否・曜日指定の一括作成。" aria-label="予定の作成を拡大"><img src="../assets/img/tetra/p-calendar-new.webp" alt="予定の作成" width="780" height="4054" loading="lazy" decoding="async"></button>
+<figcaption><b>予定の作成</b><span>公開範囲（自分のみ／部内／公開）・出欠の要否・曜日指定の一括作成。</span></figcaption></figure></div><div class="shots pc"><figure class="shot" id="s-pc-calendar">
+<button type="button" data-full="../assets/img/tetra/pc-calendar.webp" data-device="pc" data-caption="カレンダー（PC）：PC でも同じ画面がレスポンシブに広がります。" aria-label="カレンダー（PC）を拡大"><img src="../assets/img/tetra/pc-calendar.webp" alt="カレンダー（PC）" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>カレンダー（PC）</b><span>PC でも同じ画面がレスポンシブに広がります。</span></figcaption></figure></div></div><div class="screen-group" id="g2"><h3>タスク</h3><p>担当者・期限・優先度を持つタスク。リスト／かんばん表示を切り替えられます。</p><div class="shots"><figure class="shot" id="s-p-tasks">
+<button type="button" data-full="../assets/img/tetra/p-tasks.webp" data-device="sp" data-caption="タスク一覧：期限順・優先度順の並び替え。" aria-label="タスク一覧を拡大"><img src="../assets/img/tetra/p-tasks.webp" alt="タスク一覧" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>タスク一覧</b><span>期限順・優先度順の並び替え。</span></figcaption></figure><figure class="shot" id="s-p-task-detail">
+<button type="button" data-full="../assets/img/tetra/p-task-detail.webp" data-device="sp" data-caption="タスクの詳細：担当者・進捗・コメント・紐づく予定。担当者は進捗だけ変更できます。" aria-label="タスクの詳細を拡大"><img src="../assets/img/tetra/p-task-detail.webp" alt="タスクの詳細" width="780" height="1762" loading="lazy" decoding="async"></button>
+<figcaption><b>タスクの詳細</b><span>担当者・進捗・コメント・紐づく予定。担当者は進捗だけ変更できます。</span></figcaption></figure></div></div><div class="screen-group" id="g3"><h3>経費精算（5段階の承認フロー）</h3><p>下書き → 会計承認 → 代表承認 → 引き下ろし → 受け渡し。承認だけでなく「実際にお金が動いたか」まで追えます。見える範囲と押せるボタンはロールで変わります。</p><div class="shots"><figure class="shot" id="s-p-expenses">
+<button type="button" data-full="../assets/img/tetra/p-expenses.webp" data-device="sp" data-caption="経費一覧（代表者）：全件と、自分が承認すべき申請。" aria-label="経費一覧（代表者）を拡大"><img src="../assets/img/tetra/p-expenses.webp" alt="経費一覧（代表者）" width="780" height="3594" loading="lazy" decoding="async"></button>
+<figcaption><b>経費一覧（代表者）</b><span>全件と、自分が承認すべき申請。</span></figcaption></figure><figure class="shot" id="s-acc-expenses">
+<button type="button" data-full="../assets/img/tetra/acc-expenses.webp" data-device="sp" data-caption="経費一覧（会計担当）：会計承認待ち・引き下ろし待ちが上に来ます。" aria-label="経費一覧（会計担当）を拡大"><img src="../assets/img/tetra/acc-expenses.webp" alt="経費一覧（会計担当）" width="780" height="3774" loading="lazy" decoding="async"></button>
+<figcaption><b>経費一覧（会計担当）</b><span>会計承認待ち・引き下ろし待ちが上に来ます。</span></figcaption></figure><figure class="shot" id="s-mem-expenses">
+<button type="button" data-full="../assets/img/tetra/mem-expenses.webp" data-device="sp" data-caption="経費一覧（一般部員）：自分の申請だけが見えます。" aria-label="経費一覧（一般部員）を拡大"><img src="../assets/img/tetra/mem-expenses.webp" alt="経費一覧（一般部員）" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>経費一覧（一般部員）</b><span>自分の申請だけが見えます。</span></figcaption></figure><figure class="shot" id="s-p-expense-new">
+<button type="button" data-full="../assets/img/tetra/p-expense-new.webp" data-device="sp" data-caption="経費の申請：レシートを添付（端末内で圧縮）して申請。" aria-label="経費の申請を拡大"><img src="../assets/img/tetra/p-expense-new.webp" alt="経費の申請" width="780" height="2316" loading="lazy" decoding="async"></button>
+<figcaption><b>経費の申請</b><span>レシートを添付（端末内で圧縮）して申請。</span></figcaption></figure><figure class="shot" id="s-p-expense-detail">
+<button type="button" data-full="../assets/img/tetra/p-expense-detail.webp" data-device="sp" data-caption="経費の詳細（代表者）：進行フロー図・コメント・承認ボタン。" aria-label="経費の詳細（代表者）を拡大"><img src="../assets/img/tetra/p-expense-detail.webp" alt="経費の詳細（代表者）" width="780" height="2956" loading="lazy" decoding="async"></button>
+<figcaption><b>経費の詳細（代表者）</b><span>進行フロー図・コメント・承認ボタン。</span></figcaption></figure><figure class="shot" id="s-acc-expense-detail">
+<button type="button" data-full="../assets/img/tetra/acc-expense-detail.webp" data-device="sp" data-caption="経費の詳細（会計担当）：引き下ろしの記録など、会計担当の操作。" aria-label="経費の詳細（会計担当）を拡大"><img src="../assets/img/tetra/acc-expense-detail.webp" alt="経費の詳細（会計担当）" width="780" height="2622" loading="lazy" decoding="async"></button>
+<figcaption><b>経費の詳細（会計担当）</b><span>引き下ろしの記録など、会計担当の操作。</span></figcaption></figure><figure class="shot" id="s-p-expense-report">
+<button type="button" data-full="../assets/img/tetra/p-expense-report.webp" data-device="sp" data-caption="年度レポート：科目別の集計と CSV 出力・ドライブへのバックアップ。" aria-label="年度レポートを拡大"><img src="../assets/img/tetra/p-expense-report.webp" alt="年度レポート" width="780" height="3974" loading="lazy" decoding="async"></button>
+<figcaption><b>年度レポート</b><span>科目別の集計と CSV 出力・ドライブへのバックアップ。</span></figcaption></figure></div></div><div class="screen-group" id="g4"><h3>部員・プロジェクト</h3><p>部員名簿とプロジェクト（パートや係）のページ。連絡先は幹部以上と本人だけが見られます。</p><div class="shots"><figure class="shot" id="s-p-members">
+<button type="button" data-full="../assets/img/tetra/p-members.webp" data-device="sp" data-caption="プロジェクト一覧：参加中のプロジェクトと、ほかのプロジェクト。上のタブで名簿・管理に切り替え。" aria-label="プロジェクト一覧を拡大"><img src="../assets/img/tetra/p-members.webp" alt="プロジェクト一覧" width="780" height="1724" loading="lazy" decoding="async"></button>
+<figcaption><b>プロジェクト一覧</b><span>参加中のプロジェクトと、ほかのプロジェクト。上のタブで名簿・管理に切り替え。</span></figcaption></figure><figure class="shot" id="s-p-roster">
+<button type="button" data-full="../assets/img/tetra/p-roster.webp" data-device="sp" data-caption="部員名簿（代表者）：検索・絞り込み、複数選択でまとめてプロジェクトに追加、Excel 書き出し。" aria-label="部員名簿（代表者）を拡大"><img src="../assets/img/tetra/p-roster.webp" alt="部員名簿（代表者）" width="780" height="1878" loading="lazy" decoding="async"></button>
+<figcaption><b>部員名簿（代表者）</b><span>検索・絞り込み、複数選択でまとめてプロジェクトに追加、Excel 書き出し。</span></figcaption></figure><figure class="shot" id="s-mem-roster">
+<button type="button" data-full="../assets/img/tetra/mem-roster.webp" data-device="sp" data-caption="部員名簿（一般部員）：同じ画面でも、連絡先の列や管理用の操作は表示されません。" aria-label="部員名簿（一般部員）を拡大"><img src="../assets/img/tetra/mem-roster.webp" alt="部員名簿（一般部員）" width="780" height="1886" loading="lazy" decoding="async"></button>
+<figcaption><b>部員名簿（一般部員）</b><span>同じ画面でも、連絡先の列や管理用の操作は表示されません。</span></figcaption></figure><figure class="shot" id="s-p-project">
+<button type="button" data-full="../assets/img/tetra/p-project.webp" data-device="sp" data-caption="プロジェクト：メンバー・リーダー・関連するタスクと予定。" aria-label="プロジェクトを拡大"><img src="../assets/img/tetra/p-project.webp" alt="プロジェクト" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>プロジェクト</b><span>メンバー・リーダー・関連するタスクと予定。</span></figcaption></figure><figure class="shot" id="s-p-members-manage">
+<button type="button" data-full="../assets/img/tetra/p-members-manage.webp" data-device="sp" data-caption="部員の管理：招待コードの発行・ロール変更・年度更新（進級・卒業）。" aria-label="部員の管理を拡大"><img src="../assets/img/tetra/p-members-manage.webp" alt="部員の管理" width="780" height="2078" loading="lazy" decoding="async"></button>
+<figcaption><b>部員の管理</b><span>招待コードの発行・ロール変更・年度更新（進級・卒業）。</span></figcaption></figure></div><div class="shots pc"><figure class="shot" id="s-pc-roster">
+<button type="button" data-full="../assets/img/tetra/pc-roster.webp" data-device="pc" data-caption="部員名簿（PC）：PC では表として一覧できます。" aria-label="部員名簿（PC）を拡大"><img src="../assets/img/tetra/pc-roster.webp" alt="部員名簿（PC）" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>部員名簿（PC）</b><span>PC では表として一覧できます。</span></figcaption></figure></div></div><div class="screen-group" id="g5"><h3>設定</h3><div class="shots"><figure class="shot" id="s-p-settings">
+<button type="button" data-full="../assets/img/tetra/p-settings.webp" data-device="sp" data-caption="設定：プロフィール・アイコン・通知など。" aria-label="設定を拡大"><img src="../assets/img/tetra/p-settings.webp" alt="設定" width="780" height="3818" loading="lazy" decoding="async"></button>
+<figcaption><b>設定</b><span>プロフィール・アイコン・通知など。</span></figcaption></figure></div></div>
+</div></section>
+
+<section id="challenges"><div class="wrap">
+<p class="eyebrow">Challenges</p>
+<h2>難しかった点と工夫</h2>
+<div class="grid"><article class="card challenge"><h3>権限を「UI・API・データベース」の3か所で食い違わせない</h3><dl><dt>課題</dt><dd>7つのロールと30近い操作があり、画面だけ隠しても API や Firestore を直接叩かれると権限を越えられてしまいます。</dd><dt>解決</dt><dd>権限表を1つのファイル（PERMISSION_MATRIX）を単一の根拠にし、UI の出し分け・API の検証・Security Rules をすべてそこから作りました。Rules は Emulator 上のテストで「一般部員は他人の連絡先を読めない」などを確かめています。また「幹部が会計担当の招待コードを発行できると、別アカウントで承認者になれてしまう」といった昇格の抜け道を洗い出し、発行できるコードの範囲も制限しました。</dd></dl></article><article class="card challenge"><h3>経費の内部統制をコードで保証する</h3><dl><dt>課題</dt><dd>サークルのお金を扱うため、「自分の申請を自分で承認できない」「2段目は1段目と別人」が守られないと信頼されません。</dd><dt>解決</dt><dd>状態遷移を1つの状態機械にまとめ、自己承認の禁止・二重チェック・受領は申請者本人が確認、の3つを常に検査します。会計担当者自身の申請や、申請者が卒業した場合の代行ルールもユニットテストで固定しました。</dd></dl></article></div>
+</div></section>
+
+<section id="outcome"><div class="wrap prose">
+<p class="eyebrow">Outcome</p>
+<h2>成果・リンク</h2>
+<ul><li>部員向けの操作説明書（LaTeX で作成した PDF）も用意し、サークル内で運用。</li></ul>
+<div class="hero-links"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap pager">
+<a href="worknote.html">← Worknote</a>
+<a href="../index.html#works">作品一覧</a>
+<a href="question-box.html">明学の質問箱 →</a>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>掲載しているスクリーンショットは、各アプリを手元で起動し、架空のダミーデータで撮影したものです。実在の人物・団体の個人情報は含みません。</p>
+<p>© Kounosuke</p>
+</div></footer>
+<script src="../assets/js/lightbox.js" defer></script>
+</body>
+</html>

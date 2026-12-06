@@ -1,0 +1,417 @@
+{
+ "worknote/account": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "worknote/login": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "worknote/offline": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "worknote/pc-dashboard-day": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "worknote/pc-dashboard-prep": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "worknote/pc-event": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "worknote/pc-records": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "worknote/pc-roster": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "worknote/pc-shift-editor": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "worknote/pc-shift": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "worknote/pc-usage": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "worknote/pc-users": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "worknote/pc-work": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "worknote/report": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "worknote/staff-help": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "worknote/welcome-day": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "worknote/welcome-home": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "worknote/welcome-notify": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "worknote/work-before": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "worknote/work-break": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "worknote/work-change": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "worknote/work-detail": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "worknote/work-now": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "worknote/work-prep": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "tetra/acc-expense-detail": {
+  "w": 780,
+  "h": 2622,
+  "device": "sp"
+ },
+ "tetra/acc-expenses": {
+  "w": 780,
+  "h": 3774,
+  "device": "sp"
+ },
+ "tetra/login": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "tetra/mem-expenses": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "tetra/mem-roster": {
+  "w": 780,
+  "h": 1886,
+  "device": "sp"
+ },
+ "tetra/p-calendar-new": {
+  "w": 780,
+  "h": 4054,
+  "device": "sp"
+ },
+ "tetra/p-calendar": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "tetra/p-expense-detail": {
+  "w": 780,
+  "h": 2956,
+  "device": "sp"
+ },
+ "tetra/p-expense-new": {
+  "w": 780,
+  "h": 2316,
+  "device": "sp"
+ },
+ "tetra/p-expense-report": {
+  "w": 780,
+  "h": 3974,
+  "device": "sp"
+ },
+ "tetra/p-expenses": {
+  "w": 780,
+  "h": 3594,
+  "device": "sp"
+ },
+ "tetra/p-home": {
+  "w": 780,
+  "h": 3036,
+  "device": "sp"
+ },
+ "tetra/p-members-manage": {
+  "w": 780,
+  "h": 2078,
+  "device": "sp"
+ },
+ "tetra/p-members": {
+  "w": 780,
+  "h": 1724,
+  "device": "sp"
+ },
+ "tetra/p-project": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "tetra/p-roster": {
+  "w": 780,
+  "h": 1878,
+  "device": "sp"
+ },
+ "tetra/p-settings": {
+  "w": 780,
+  "h": 3818,
+  "device": "sp"
+ },
+ "tetra/p-task-detail": {
+  "w": 780,
+  "h": 1762,
+  "device": "sp"
+ },
+ "tetra/p-tasks": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "tetra/pc-calendar": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "tetra/pc-roster": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "tetra/signup": {
+  "w": 780,
+  "h": 1962,
+  "device": "sp"
+ },
+ "question-box/admin-account": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "question-box/admin-login": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "question-box/admin-questions": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "question-box/admin-report": {
+  "w": 1600,
+  "h": 1301,
+  "device": "pc"
+ },
+ "question-box/admin-rooms": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "question-box/admin-settings": {
+  "w": 1600,
+  "h": 1920,
+  "device": "pc"
+ },
+ "question-box/admin-share": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "question-box/admin-sp": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "question-box/pub-0-top": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "question-box/pub-1-door": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "question-box/pub-2-theme": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "question-box/pub-3-write": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "question-box/pub-4-confirm": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "question-box/pub-5-done": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "question-box/pub-form": {
+  "w": 780,
+  "h": 3454,
+  "device": "sp"
+ },
+ "question-box/pub-help": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "numbered-ticket/a-1-login": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "numbered-ticket/a-2-today": {
+  "w": 1600,
+  "h": 1360,
+  "device": "pc"
+ },
+ "numbered-ticket/a-3-stats": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "numbered-ticket/a-4-event": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "numbered-ticket/a-5-codes": {
+  "w": 1600,
+  "h": 1000,
+  "device": "pc"
+ },
+ "numbered-ticket/a-6-slots": {
+  "w": 1600,
+  "h": 1930,
+  "device": "pc"
+ },
+ "numbered-ticket/a-7-accounts": {
+  "w": 1600,
+  "h": 1181,
+  "device": "pc"
+ },
+ "numbered-ticket/s-1-login": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "numbered-ticket/s-2-claim": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "numbered-ticket/s-3-queue": {
+  "w": 780,
+  "h": 1824,
+  "device": "sp"
+ },
+ "numbered-ticket/s-4-queue-open": {
+  "w": 780,
+  "h": 1916,
+  "device": "sp"
+ },
+ "numbered-ticket/s-5-calling": {
+  "w": 780,
+  "h": 1916,
+  "device": "sp"
+ },
+ "numbered-ticket/s-6-serving": {
+  "w": 780,
+  "h": 1916,
+  "device": "sp"
+ },
+ "numbered-ticket/s-7-faculty": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "numbered-ticket/v-1-gate": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "numbered-ticket/v-2-slots": {
+  "w": 780,
+  "h": 2398,
+  "device": "sp"
+ },
+ "numbered-ticket/v-3-issue": {
+  "w": 780,
+  "h": 2398,
+  "device": "sp"
+ },
+ "numbered-ticket/v-4-ticket": {
+  "w": 780,
+  "h": 1730,
+  "device": "sp"
+ },
+ "numbered-ticket/v-5-called": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "numbered-ticket/v-6-serving": {
+  "w": 780,
+  "h": 1688,
+  "device": "sp"
+ },
+ "numbered-ticket/v-7-waiting": {
+  "w": 780,
+  "h": 1750,
+  "device": "sp"
+ }
+}

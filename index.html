@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kounosuke | Portfolio</title>
+<meta name="description" content="大学の団体・サークルで「紙・LINE・スプレッドシートで回していた運営」を、現場の人が迷わず使える Web アプリに置き換えてきました。業務の棚卸しから要件定義・設計・実装・テスト・本番運用までを一人またはチームで担当しています。">
+<meta property="og:title" content="Kounosuke | Portfolio">
+<meta property="og:description" content="大学の団体・サークルで「紙・LINE・スプレッドシートで回していた運営」を、現場の人が迷わず使える Web アプリに置き換えてきました。業務の棚卸しから要件定義・設計・実装・テスト・本番運用までを一人またはチームで担当しています。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html">Kounosuke</a>
+<nav class="site-nav" aria-label="サイト内"><a href="index.html#works">Works</a><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Portfolio</p>
+<h1>現場の運営を、<br><span>迷わず使える Web アプリに。</span></h1>
+<p class="lead">大学の団体・サークルで「紙・LINE・スプレッドシートで回していた運営」を、現場の人が迷わず使える Web アプリに置き換えてきました。業務の棚卸しから要件定義・設計・実装・テスト・本番運用までを一人またはチームで担当しています。</p>
+<div class="hero-links"><a class="btn" href="#works">作品を見る</a><a class="btn ghost" href="https://github.com/Kounosuke0100">GitHub</a></div>
+</div></section>
+
+<section id="works"><div class="wrap">
+<p class="eyebrow">Works</p>
+<h2>作品</h2>
+<p class="muted">どの作品もログインが必要な業務アプリです。各ページで、ログイン後を含む全画面の構成をスクリーンショットで説明しています。</p>
+<div class="grid g2" style="margin-top:24px"><a class="card work-card" href="works/worknote.html">
+<div class="thumb"><img src="assets/img/worknote/pc-dashboard-day.webp" alt="Worknoteの画面" width="1600" height="1000" loading="lazy" decoding="async"></div>
+<div class="body">
+<p class="eyebrow">オープンキャンパス学生スタッフ向け ワーク管理 &amp; シフト作成</p>
+<h3>Worknote</h3>
+<p>大学のオープンキャンパスで働く学生スタッフ約100人の「シフト作成・当日の持ち場・連絡」を1つにまとめた PWA。</p>
+<ul class="tags"><li>React 19</li><li>TypeScript</li><li>Vite</li><li>PWA</li><li>Cloud Run</li><li>Firestore</li></ul>
+<p class="more" style="margin:14px 0 0">画面構成と詳細を見る →</p>
+</div></a><a class="card work-card" href="works/tetra.html">
+<div class="thumb"><img src="assets/img/tetra/p-calendar.webp" alt="Tetraの画面" width="780" height="1688" loading="lazy" decoding="async"></div>
+<div class="body">
+<p class="eyebrow">サークル運営ポータル（予定・出欠・タスク・経費精算・名簿）</p>
+<h3>Tetra</h3>
+<p>大学サークルの「予定・出欠・タスク・経費申請・部員名簿」をひとつにまとめた、スマホ前提の PWA。7段階のロールで見える範囲と操作を制御します。</p>
+<ul class="tags"><li>Next.js</li><li>React 19</li><li>TypeScript</li><li>Firebase</li><li>Firestore Rules</li><li>Vitest</li></ul>
+<p class="more" style="margin:14px 0 0">画面構成と詳細を見る →</p>
+</div></a><a class="card work-card" href="works/question-box.html">
+<div class="thumb"><img src="assets/img/question-box/pub-1-door.webp" alt="明学の質問箱の画面" width="780" height="1688" loading="lazy" decoding="async"></div>
+<div class="body">
+<p class="eyebrow">イベント来場者の匿名質問受付 &amp; 運営管理画面</p>
+<h3>明学の質問箱</h3>
+<p>オープンキャンパスなどのイベントで、来場者がログインなしで匿名の質問を送り、運営スタッフがリアルタイムに閲覧・集計できる Web システム。</p>
+<ul class="tags"><li>Next.js</li><li>Express</li><li>Cloud Run</li><li>Firestore</li><li>Playwright</li><li>GitHub Actions</li></ul>
+<p class="more" style="margin:14px 0 0">画面構成と詳細を見る →</p>
+</div></a><a class="card work-card" href="works/numbered-ticket.html">
+<div class="thumb"><img src="assets/img/numbered-ticket/v-2-slots.webp" alt="個別相談 整理券システムの画面" width="780" height="2398" loading="lazy" decoding="async"></div>
+<div class="body">
+<p class="eyebrow">オープンキャンパス個別相談の整理券発行・呼び出し</p>
+<h3>個別相談 整理券システム</h3>
+<p>オープンキャンパスの個別相談で、来場者がスマホで整理券を受け取り、順番が来たら画面で呼び出される仕組み。150組規模の当日運用を想定しています。</p>
+<ul class="tags"><li>React</li><li>Vite</li><li>Cloud Functions</li><li>Firestore</li><li>Firebase Auth</li><li>Workload Identity</li></ul>
+<p class="more" style="margin:14px 0 0">画面構成と詳細を見る →</p>
+</div></a></div>
+</div></section>
+
+<section id="about"><div class="wrap grid g2">
+<div>
+<p class="eyebrow">About</p>
+<h2>Kounosuke</h2>
+<p class="muted">大学在学中（所属・学年をここに記入）</p>
+<div class="prose">
+<p>大学のサークルやオープンキャンパスの学生スタッフ組織で、運営の困りごとをアプリで解決してきました。</p>
+<p>大切にしているのは、<b>作る前に業務を棚卸しすること</b>と、<b>当日現場で使う人が説明なしで使えること</b>です。議事録やマニュアルを読み込んで課題を絞り、設計書を書いてから段階的に作り、テストと負荷シナリオで「本番で困らない」ことを確かめてから届けています。</p>
+</div>
+</div>
+<div id="skills">
+<p class="eyebrow">Skills</p>
+<h2>技術</h2>
+<ul class="skill-list"><li><b>言語</b><span>TypeScript / JavaScript / SQL / Python / LaTeX</span></li><li><b>フロント</b><span>React 19, Next.js (App Router), Vite, Tailwind CSS, PWA（Service Worker・オフライン対応）</span></li><li><b>バックエンド</b><span>Node.js (Express), Cloud Functions for Firebase, Firestore, Security Rules</span></li><li><b>インフラ</b><span>Google Cloud（Cloud Run, Secret Manager, Identity Platform）, Firebase Hosting, GitHub Actions, Workload Identity Federation</span></li><li><b>品質</b><span>Vitest, Playwright, Firebase Emulator によるルール・関数・E2E テスト, 負荷シナリオ</span></li><li><b>進め方</b><span>業務の棚卸し → 要件定義 → 設計書 → 段階的リリース。Claude Code などの AI コーディング支援を設計レビューとテスト作成に活用</span></li></ul>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<p class="eyebrow">Contact</p>
+<h2>連絡先</h2>
+<p class="muted">コードはいずれも団体の運用システムのため非公開です（整理券システムを除く）。面接などの場で、画面共有しながら設計や実装を説明できます。</p>
+<div class="hero-links"><a class="btn" href="https://github.com/Kounosuke0100">GitHub</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>掲載しているスクリーンショットは、各アプリを手元で起動し、架空のダミーデータで撮影したものです。実在の人物・団体の個人情報は含みません。</p>
+<p>© Kounosuke</p>
+</div></footer>
+<script src="assets/js/lightbox.js" defer></script>
+</body>
+</html>

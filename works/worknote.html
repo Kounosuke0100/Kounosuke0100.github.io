@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worknote | Kounosuke</title>
+<meta name="description" content="大学のオープンキャンパスで働く学生スタッフ約100人の「シフト作成・当日の持ち場・連絡」を1つにまとめた PWA。">
+<meta property="og:title" content="Worknote | Kounosuke">
+<meta property="og:description" content="大学のオープンキャンパスで働く学生スタッフ約100人の「シフト作成・当日の持ち場・連絡」を1つにまとめた PWA。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">Kounosuke</a>
+<nav class="site-nav" aria-label="サイト内"><a href="../index.html#works">Works</a><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<section class="work-hero"><div class="wrap">
+<p class="eyebrow">オープンキャンパス学生スタッフ向け ワーク管理 &amp; シフト作成</p>
+<h1>Worknote</h1>
+<p class="lead">大学のオープンキャンパスで働く学生スタッフ約100人の「シフト作成・当日の持ち場・連絡」を1つにまとめた PWA。</p>
+<ul class="tags"><li>React 19</li><li>TypeScript</li><li>Vite</li><li>PWA</li><li>Cloud Run</li><li>Firestore</li></ul>
+<dl class="meta"><div><dt>形態</dt><dd>個人開発（企画・業務分析・設計・実装・テスト）</dd></div><div><dt>期間</dt><dd>2026年11月〜（開発中・2027年3月の本番に向けて試用準備）</dd></div><div><dt>利用者</dt><dd>学生リーダー（MGA）約15名・当日スタッフ 約18名 × 班 × キャンパス・入試センター職員</dd></div><div><dt>規模</dt><dd>コミット 約275・TypeScript 約5.6万行・テストファイル 約100</dd></div><div><dt>コード</dt><dd>非公開（大学の運用システムのため）。面接時に画面共有で説明できます</dd></div></dl>
+<ul class="toc"><li><a href="#background">背景と課題</a></li><li><a href="#role">担当</a></li><li><a href="#tech">技術と構成</a></li><li><a href="#screens">画面構成</a></li><li><a href="#challenges">工夫した点</a></li><li><a href="#outcome">成果</a></li></ul>
+</div></section>
+
+<section id="background" style="padding-top:24px"><div class="wrap grid g2">
+<div class="prose"><p class="eyebrow">Background</p><h2>背景と課題</h2><p>オープンキャンパス（OC）の運営では、学生リーダーがスプレッドシートで人×時間のシフトを手で組み、当日の変更は LINE で流していました。Google ドライブの約200ファイル・議事録約20件を読み込んで業務を棚卸しし、「シフト作成に毎回数日かかる」「当日の変更が全員に届いたか分からない」「引き継ぎ相手が分からず持ち場が空く」という3つの課題に絞りました。</p><p>そこで、リーダーが PC でシフトを作って公開すると、スタッフのスマホには「いまの業務・次の業務・引き継ぎ相手・残り時間」だけが出る、という形にしました。会場は電波が弱いので、一度開けばオフラインでも動くことを前提にしています。</p></div>
+<div id="role" class="prose"><p class="eyebrow">My role</p><h2>担当したこと</h2><ul><li>業務の棚卸し（議事録・マニュアルの読み込み）と機能提案</li><li>画面設計（スマホのスタッフ画面／PC の管理画面）と実装</li><li>シフト自動作成のアルゴリズム設計と計測（ベンチマーク）</li><li>サーバー（Cloud Run + Firestore）とログイン（学籍メールへのワンタイムコード）の設計</li></ul></div>
+</div></section>
+
+<section id="tech"><div class="wrap">
+<p class="eyebrow">Tech</p>
+<h2>技術スタックと構成</h2>
+<div class="card arch" role="img" aria-label="システム構成図"><div class="node"><b>スタッフのスマホ</b><span>PWA・オフライン対応</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>リーダー・職員の PC</b><span>シフト作成・名簿・ダッシュボード</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Cloud Run API</b><span>ログイン・名簿・シフト保存・履歴</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Firestore</b><span>回・日ごとのシフト・名簿・お知らせ</span></div></div>
+<div class="card" style="margin-top:20px;padding:8px 16px;overflow-x:auto"><table class="stack"><tr><th>フロント</th><td>React 19 / TypeScript / Vite。依存はほぼ React のみ（UI 部品・状態管理は自作）</td></tr><tr><th>オフライン</th><td>Service Worker（public/sw.js）。最後に取得したシフトで動作し、復帰時に同期</td></tr><tr><th>サーバー</th><td>Cloud Run（Node.js）+ Firestore。ビルド時の設定でブラウザ内の代替サーバーと切り替え</td></tr><tr><th>認証</th><td>学籍番号 + 学籍メールに届く 6 桁コード</td></tr><tr><th>出力</th><td>CSV / PDF / Excel（.xlsx）をブラウザ内で生成</td></tr><tr><th>テスト</th><td>Vitest（画面・自動作成・同期）、自動作成のベンチマーク</td></tr></table></div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+<p class="eyebrow">Screens</p>
+<h2>画面構成（全 24 画面）</h2>
+<p class="note">ログインが必要なアプリのため、手元で起動して<b>架空のダミーデータ</b>で撮影しました。画像を押すと拡大し、← → キーで前後の画面に移れます。</p>
+<div style="margin-top:20px"><nav class="card sitemap" aria-label="画面構成"><ul><li><a class="group" href="#g0">スタッフ（スマホ）：最初の準備とログイン</a><span class="path">#login / #welcome</span><ul><li><a href="#s-login">ログイン</a></li><li><a href="#s-welcome-home">初回の準備①ホーム画面に追加</a></li><li><a href="#s-welcome-notify">初回の準備②通知を許可</a></li><li><a href="#s-welcome-day">初回の準備③当日の流れ</a></li></ul></li><li><a class="group" href="#g1">スタッフ（スマホ）：ワーク画面</a><span class="path">#work</span><ul><li><a href="#s-work-before">本番前</a></li><li><a href="#s-work-prep">前日準備の作業中</a></li><li><a href="#s-work-now">業務中</a></li><li><a href="#s-work-break">休憩中</a></li><li><a href="#s-work-change">予定が変わったとき</a></li><li><a href="#s-work-detail">業務の詳細（引き継ぎ）</a></li><li><a href="#s-staff-help">公開されたシフトを見る</a></li><li><a href="#s-offline">オフライン表示</a></li></ul></li><li><a class="group" href="#g2">スタッフ（スマホ）：連絡・資料・アカウント</a><span class="path">#notices / #tasks / #materials / #voices / #account</span><ul><li>お知らせ<span class="badge">画面写真なし</span></li><li>タスク<span class="badge">画面写真なし</span></li><li>資料<span class="badge">画面写真なし</span></li><li>みんなの声<span class="badge">画面写真なし</span></li><li><a href="#s-account">アカウント</a></li><li><a href="#s-report">欠席・遅刻を知らせる</a></li></ul></li><li><a class="group" href="#g3">リーダー・職員（PC）：当日の運営</a><span class="path">#mga</span><ul><li><a href="#s-pc-dashboard-day">ダッシュボード（当日）</a><span class="badge">PC</span></li><li><a href="#s-pc-dashboard-prep">ダッシュボード（準備期間）</a><span class="badge">PC</span></li><li><a href="#s-pc-work">自分のワーク（PC）</a><span class="badge">PC</span></li></ul></li><li><a class="group" href="#g4">リーダー・職員（PC）：シフト作成</a><span class="path">#shift</span><ul><li><a href="#s-pc-shift">回の一覧</a><span class="badge">PC</span></li><li><a href="#s-pc-shift-editor">シフト作成画面</a><span class="badge">PC</span></li></ul></li><li><a class="group" href="#g5">リーダー・職員（PC）：準備と管理</a><span class="path">#event / #roster / #docs / #notices / #tasks / #usage / #users / #records</span><ul><li><a href="#s-pc-event">回の設定</a><span class="badge">PC</span></li><li><a href="#s-pc-roster">名簿</a><span class="badge">PC</span></li><li>資料の管理<span class="badge">画面写真なし</span></li><li>お知らせ（作成）<span class="badge">画面写真なし</span></li><li>タスク（管理）<span class="badge">画面写真なし</span></li><li>みんなの声（集計）<span class="badge">画面写真なし</span></li><li><a href="#s-pc-usage">利用状況</a><span class="badge">PC</span></li><li><a href="#s-pc-users">職員</a><span class="badge">PC</span></li><li><a href="#s-pc-records">記録の保存</a><span class="badge">PC</span></li></ul></li></ul></nav></div>
+<div class="screen-group" id="g0"><h3>スタッフ（スマホ）：最初の準備とログイン</h3><p>学籍番号を入れると学籍メールに 6 桁のコードが届きます。初回はホーム画面への追加・通知の許可・当日の流れを 3 ステップで案内します。</p><div class="shots"><figure class="shot" id="s-login">
+<button type="button" data-full="../assets/img/worknote/login.webp" data-device="sp" data-caption="ログイン：学籍番号を入れ、届いたコードを入力。職員は職員用 ID で入ります。" aria-label="ログインを拡大"><img src="../assets/img/worknote/login.webp" alt="ログイン" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>ログイン</b><span>学籍番号を入れ、届いたコードを入力。職員は職員用 ID で入ります。</span></figcaption></figure><figure class="shot" id="s-welcome-home">
+<button type="button" data-full="../assets/img/worknote/welcome-home.webp" data-device="sp" data-caption="初回の準備①ホーム画面に追加：iPhone / Android それぞれの手順を表示。" aria-label="初回の準備①ホーム画面に追加を拡大"><img src="../assets/img/worknote/welcome-home.webp" alt="初回の準備①ホーム画面に追加" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>初回の準備①ホーム画面に追加</b><span>iPhone / Android それぞれの手順を表示。</span></figcaption></figure><figure class="shot" id="s-welcome-notify">
+<button type="button" data-full="../assets/img/worknote/welcome-notify.webp" data-device="sp" data-caption="初回の準備②通知を許可：予定変更・緊急連絡を受け取るための設定。" aria-label="初回の準備②通知を許可を拡大"><img src="../assets/img/worknote/welcome-notify.webp" alt="初回の準備②通知を許可" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>初回の準備②通知を許可</b><span>予定変更・緊急連絡を受け取るための設定。</span></figcaption></figure><figure class="shot" id="s-welcome-day">
+<button type="button" data-full="../assets/img/worknote/welcome-day.webp" data-device="sp" data-caption="初回の準備③当日の流れ：最初の集合・持ち物を先に確認できます。" aria-label="初回の準備③当日の流れを拡大"><img src="../assets/img/worknote/welcome-day.webp" alt="初回の準備③当日の流れ" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>初回の準備③当日の流れ</b><span>最初の集合・持ち物を先に確認できます。</span></figcaption></figure></div></div><div class="screen-group" id="g1"><h3>スタッフ（スマホ）：ワーク画面</h3><p>アプリの中心です。日付と時刻によって、表示が「本番前 → 前日準備 → 業務中 → 休憩中」と自動で切り替わります。</p><div class="shots"><figure class="shot" id="s-work-before">
+<button type="button" data-full="../assets/img/worknote/work-before.webp" data-device="sp" data-caption="本番前：最初の日までの日数・集合場所・持ち物・服装。" aria-label="本番前を拡大"><img src="../assets/img/worknote/work-before.webp" alt="本番前" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>本番前</b><span>最初の日までの日数・集合場所・持ち物・服装。</span></figcaption></figure><figure class="shot" id="s-work-prep">
+<button type="button" data-full="../assets/img/worknote/work-prep.webp" data-device="sp" data-caption="前日準備の作業中：いまの作業・残り時間・引き継ぎ相手。" aria-label="前日準備の作業中を拡大"><img src="../assets/img/worknote/work-prep.webp" alt="前日準備の作業中" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>前日準備の作業中</b><span>いまの作業・残り時間・引き継ぎ相手。</span></figcaption></figure><figure class="shot" id="s-work-now">
+<button type="button" data-full="../assets/img/worknote/work-now.webp" data-device="sp" data-caption="業務中：いまの持ち場と「あと何分」、引き継ぎ元・先、その日のタイムライン。" aria-label="業務中を拡大"><img src="../assets/img/worknote/work-now.webp" alt="業務中" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>業務中</b><span>いまの持ち場と「あと何分」、引き継ぎ元・先、その日のタイムライン。</span></figcaption></figure><figure class="shot" id="s-work-break">
+<button type="button" data-full="../assets/img/worknote/work-break.webp" data-device="sp" data-caption="休憩中：休憩の残り時間と、次の持ち場の場所。" aria-label="休憩中を拡大"><img src="../assets/img/worknote/work-break.webp" alt="休憩中" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>休憩中</b><span>休憩の残り時間と、次の持ち場の場所。</span></figcaption></figure><figure class="shot" id="s-work-change">
+<button type="button" data-full="../assets/img/worknote/work-change.webp" data-device="sp" data-caption="予定が変わったとき：本部が変更すると「変更あり」が付き、何が変わったかを表示。" aria-label="予定が変わったときを拡大"><img src="../assets/img/worknote/work-change.webp" alt="予定が変わったとき" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>予定が変わったとき</b><span>本部が変更すると「変更あり」が付き、何が変わったかを表示。</span></figcaption></figure><figure class="shot" id="s-work-detail">
+<button type="button" data-full="../assets/img/worknote/work-detail.webp" data-device="sp" data-caption="業務の詳細（引き継ぎ）：持ち場ごとのメモと引き継ぎ相手をシートで表示。" aria-label="業務の詳細（引き継ぎ）を拡大"><img src="../assets/img/worknote/work-detail.webp" alt="業務の詳細（引き継ぎ）" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>業務の詳細（引き継ぎ）</b><span>持ち場ごとのメモと引き継ぎ相手をシートで表示。</span></figcaption></figure><figure class="shot" id="s-staff-help">
+<button type="button" data-full="../assets/img/worknote/staff-help.webp" data-device="sp" data-caption="公開されたシフトを見る：公開時点の持ち場名・場所・案内で表示し、変わった業務に印を付けます。" aria-label="公開されたシフトを見るを拡大"><img src="../assets/img/worknote/staff-help.webp" alt="公開されたシフトを見る" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>公開されたシフトを見る</b><span>公開時点の持ち場名・場所・案内で表示し、変わった業務に印を付けます。</span></figcaption></figure><figure class="shot" id="s-offline">
+<button type="button" data-full="../assets/img/worknote/offline.webp" data-device="sp" data-caption="オフライン表示：電波がなくても最後に取得した情報で動き、いつの情報かを表示。" aria-label="オフライン表示を拡大"><img src="../assets/img/worknote/offline.webp" alt="オフライン表示" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>オフライン表示</b><span>電波がなくても最後に取得した情報で動き、いつの情報かを表示。</span></figcaption></figure></div></div><div class="screen-group" id="g2"><h3>スタッフ（スマホ）：連絡・資料・アカウント</h3><p>下のタブから、お知らせ・タスク・資料・みんなの声に移動します。欠席・遅刻の連絡もアプリから送れます。</p><div class="shots"><figure class="shot" id="s-account">
+<button type="button" data-full="../assets/img/worknote/account.webp" data-device="sp" data-caption="アカウント：学籍番号・学部・班、参加する日の集合時刻。" aria-label="アカウントを拡大"><img src="../assets/img/worknote/account.webp" alt="アカウント" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>アカウント</b><span>学籍番号・学部・班、参加する日の集合時刻。</span></figcaption></figure><figure class="shot" id="s-report">
+<button type="button" data-full="../assets/img/worknote/report.webp" data-device="sp" data-caption="欠席・遅刻を知らせる：その場で本部に連絡。シフト作成画面の「穴埋め」につながります。" aria-label="欠席・遅刻を知らせるを拡大"><img src="../assets/img/worknote/report.webp" alt="欠席・遅刻を知らせる" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>欠席・遅刻を知らせる</b><span>その場で本部に連絡。シフト作成画面の「穴埋め」につながります。</span></figcaption></figure></div><p class="small muted" style="margin-top:16px">次の画面もあります（撮影用の見本データでは中身が空のため、写真は省いています）。</p><ul class="small"><li><b>お知らせ</b> — 全体・班ごとのお知らせと未確認の件数。</li><li><b>タスク</b> — 当日までにやることの一覧。</li><li><b>資料</b> — 全体・班別のマニュアルと困ったときの連絡先。</li><li><b>みんなの声</b> — スタッフからの気づき・改善提案を集める画面。</li></ul></div><div class="screen-group" id="g3"><h3>リーダー・職員（PC）：当日の運営</h3><p>幅 1024px 以上で開くと、左にメニューがある管理画面になります。当日は「いま足りない持ち場」を一番上に出します。</p><div class="shots pc"><figure class="shot" id="s-pc-dashboard-day">
+<button type="button" data-full="../assets/img/worknote/pc-dashboard-day.webp" data-device="pc" data-caption="ダッシュボード（当日）：要対応（人数不足など）と、持ち場ごとの「いまいる人・次の動き・人数」。" aria-label="ダッシュボード（当日）を拡大"><img src="../assets/img/worknote/pc-dashboard-day.webp" alt="ダッシュボード（当日）" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>ダッシュボード（当日）</b><span>要対応（人数不足など）と、持ち場ごとの「いまいる人・次の動き・人数」。</span></figcaption></figure><figure class="shot" id="s-pc-dashboard-prep">
+<button type="button" data-full="../assets/img/worknote/pc-dashboard-prep.webp" data-device="pc" data-caption="ダッシュボード（準備期間）：本番までの残り日数と、準備の進み具合。" aria-label="ダッシュボード（準備期間）を拡大"><img src="../assets/img/worknote/pc-dashboard-prep.webp" alt="ダッシュボード（準備期間）" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>ダッシュボード（準備期間）</b><span>本番までの残り日数と、準備の進み具合。</span></figcaption></figure><figure class="shot" id="s-pc-work">
+<button type="button" data-full="../assets/img/worknote/pc-work.webp" data-device="pc" data-caption="自分のワーク（PC）：リーダー自身の当日の予定。" aria-label="自分のワーク（PC）を拡大"><img src="../assets/img/worknote/pc-work.webp" alt="自分のワーク（PC）" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>自分のワーク（PC）</b><span>リーダー自身の当日の予定。</span></figcaption></figure></div></div><div class="screen-group" id="g4"><h3>リーダー・職員（PC）：シフト作成</h3><p>人 × 時間の表をドラッグで塗ってシフトを作ります。自動作成（3つの案・穴埋め・整える）と、人数不足・休憩・空白の警告があります。</p><div class="shots pc"><figure class="shot" id="s-pc-shift">
+<button type="button" data-full="../assets/img/worknote/pc-shift.webp" data-device="pc" data-caption="回の一覧：OC の回ごとに「前日準備・当日」のシフトをフォルダで管理。要対応の件数も表示。" aria-label="回の一覧を拡大"><img src="../assets/img/worknote/pc-shift.webp" alt="回の一覧" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>回の一覧</b><span>OC の回ごとに「前日準備・当日」のシフトをフォルダで管理。要対応の件数も表示。</span></figcaption></figure><figure class="shot" id="s-pc-shift-editor">
+<button type="button" data-full="../assets/img/worknote/pc-shift-editor.webp" data-device="pc" data-caption="シフト作成画面：人×時間の表と、下の「必要人数との比較」。足りない時間は赤で示します。" aria-label="シフト作成画面を拡大"><img src="../assets/img/worknote/pc-shift-editor.webp" alt="シフト作成画面" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>シフト作成画面</b><span>人×時間の表と、下の「必要人数との比較」。足りない時間は赤で示します。</span></figcaption></figure></div></div><div class="screen-group" id="g5"><h3>リーダー・職員（PC）：準備と管理</h3><p>回の設定・名簿・資料・お知らせなど、本番までの準備をまとめて行う画面です。</p><div class="shots pc"><figure class="shot" id="s-pc-event">
+<button type="button" data-full="../assets/img/worknote/pc-event.webp" data-device="pc" data-caption="回の設定：日程・働く日・班・持ち場の設定。" aria-label="回の設定を拡大"><img src="../assets/img/worknote/pc-event.webp" alt="回の設定" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>回の設定</b><span>日程・働く日・班・持ち場の設定。</span></figcaption></figure><figure class="shot" id="s-pc-roster">
+<button type="button" data-full="../assets/img/worknote/pc-roster.webp" data-device="pc" data-caption="名簿：スタッフの名簿の取り込み・編集。" aria-label="名簿を拡大"><img src="../assets/img/worknote/pc-roster.webp" alt="名簿" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>名簿</b><span>スタッフの名簿の取り込み・編集。</span></figcaption></figure><figure class="shot" id="s-pc-usage">
+<button type="button" data-full="../assets/img/worknote/pc-usage.webp" data-device="pc" data-caption="利用状況：ログイン・確認状況を班ごとに把握。" aria-label="利用状況を拡大"><img src="../assets/img/worknote/pc-usage.webp" alt="利用状況" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>利用状況</b><span>ログイン・確認状況を班ごとに把握。</span></figcaption></figure><figure class="shot" id="s-pc-users">
+<button type="button" data-full="../assets/img/worknote/pc-users.webp" data-device="pc" data-caption="職員：職員アカウントの管理。" aria-label="職員を拡大"><img src="../assets/img/worknote/pc-users.webp" alt="職員" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>職員</b><span>職員アカウントの管理。</span></figcaption></figure><figure class="shot" id="s-pc-records">
+<button type="button" data-full="../assets/img/worknote/pc-records.webp" data-device="pc" data-caption="記録の保存：シフト・名簿・お知らせを書き出して保存。" aria-label="記録の保存を拡大"><img src="../assets/img/worknote/pc-records.webp" alt="記録の保存" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>記録の保存</b><span>シフト・名簿・お知らせを書き出して保存。</span></figcaption></figure></div><p class="small muted" style="margin-top:16px">次の画面もあります（撮影用の見本データでは中身が空のため、写真は省いています）。</p><ul class="small"><li><b>資料の管理</b> — 全体・班別の資料の登録。</li><li><b>お知らせ（作成）</b> — 全体・班を選んでお知らせを送ります。</li><li><b>タスク（管理）</b> — スタッフに割り振るタスク。</li><li><b>みんなの声（集計）</b> — スタッフからの声を一覧で確認。</li></ul></div>
+</div></section>
+
+<section id="challenges"><div class="wrap">
+<p class="eyebrow">Challenges</p>
+<h2>難しかった点と工夫</h2>
+<div class="grid"><article class="card challenge"><h3>シフト自動作成：「どう置いても解けない」条件を見分ける</h3><dl><dt>課題</dt><dd>自動作成した案に人数不足が残ると、アルゴリズムの弱さなのか、そもそも条件的に不可能なのか区別できず、リーダーが手で何時間も調整していました。</dd><dt>解決</dt><dd>休憩の置き方を全探索する診断（同じ条件の人の入れ替えを省いて約2ms）を作り、作る前に「どう置いても 11:45–12:00 に1人足りない。休憩の時間帯を 14:15 まで広げると足ります」と理由と対処を示すようにしました。点数計算は差分更新にして1秒あたり約29万回まで速くし、3つの案を比べて選べるようにしています。ランダムな1000通りのシフトで「点数の各項目 ⇔ 警告の種類」が一致することをテストしています。</dd></dl></article><article class="card challenge"><h3>電波の弱い会場で「いまの業務」を確実に出す</h3><dl><dt>課題</dt><dd>当日はキャンパスに数千人が集まり、スマホの通信が不安定になります。読み込み待ちで持ち場が分からないのは致命的です。</dd><dt>解決</dt><dd>Service Worker で画面とデータを持っておき、オフラインでも最後に取得したシフトで時刻に合わせて表示を切り替えます。「10:51 の情報」のようにいつの情報かを必ず出し、古い情報で動いていることをスタッフ自身が判断できるようにしました。</dd></dl></article><article class="card challenge"><h3>公開後の変更を、誰に何が変わったか分かる形で届ける</h3><dl><dt>課題</dt><dd>当日の欠席でシフトを組み直すと、関係する人にだけ「何が変わったか」を伝える必要があります。</dd><dt>解決</dt><dd>公開したシフトを版として保存し、スタッフ側は公開時点の内容と比べて変わった業務に「変更あり」と変更内容（例：引き継ぎ先 A さん → B さん）を表示します。欠席・遅刻の連絡はシフト作成画面の「穴埋め」に直接つながるようにしました。</dd></dl></article></div>
+</div></section>
+
+<section id="outcome"><div class="wrap prose">
+<p class="eyebrow">Outcome</p>
+<h2>成果・リンク</h2>
+<ul><li>2027年3月の春のオープンキャンパスでの試用に向けて、職員・リーダー向けの取扱説明書と試用の手引きまで作成済み。</li><li>シフト作成部分は、他の部署でも使えるよう設定ファイルで班・持ち場・言葉を差し替えられる形に切り出しました。</li></ul>
+<div class="hero-links"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap pager">
+<a href="numbered-ticket.html">← 個別相談 整理券システム</a>
+<a href="../index.html#works">作品一覧</a>
+<a href="tetra.html">Tetra →</a>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>掲載しているスクリーンショットは、各アプリを手元で起動し、架空のダミーデータで撮影したものです。実在の人物・団体の個人情報は含みません。</p>
+<p>© Kounosuke</p>
+</div></footer>
+<script src="../assets/js/lightbox.js" defer></script>
+</body>
+</html>

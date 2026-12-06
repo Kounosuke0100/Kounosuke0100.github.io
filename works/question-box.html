@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>明学の質問箱 | Kounosuke</title>
+<meta name="description" content="オープンキャンパスなどのイベントで、来場者がログインなしで匿名の質問を送り、運営スタッフがリアルタイムに閲覧・集計できる Web システム。">
+<meta property="og:title" content="明学の質問箱 | Kounosuke">
+<meta property="og:description" content="オープンキャンパスなどのイベントで、来場者がログインなしで匿名の質問を送り、運営スタッフがリアルタイムに閲覧・集計できる Web システム。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">Kounosuke</a>
+<nav class="site-nav" aria-label="サイト内"><a href="../index.html#works">Works</a><a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<section class="work-hero"><div class="wrap">
+<p class="eyebrow">イベント来場者の匿名質問受付 &amp; 運営管理画面</p>
+<h1>明学の質問箱</h1>
+<p class="lead">オープンキャンパスなどのイベントで、来場者がログインなしで匿名の質問を送り、運営スタッフがリアルタイムに閲覧・集計できる Web システム。</p>
+<ul class="tags"><li>Next.js</li><li>Express</li><li>Cloud Run</li><li>Firestore</li><li>Playwright</li><li>GitHub Actions</li></ul>
+<dl class="meta"><div><dt>形態</dt><dd>個人開発（設計・実装・インフラ・運用）</dd></div><div><dt>期間</dt><dd>2026年9月〜11月（本番運用中）</dd></div><div><dt>利用者</dt><dd>イベント来場者（ログイン不要）・運営スタッフ</dd></div><div><dt>規模</dt><dd>コミット 約55・TypeScript 約2.6万行</dd></div><div><dt>公開</dt><dd>質問を送る画面は公開中（ルームの URL が必要）。管理画面は運営者のみ</dd></div></dl>
+<ul class="toc"><li><a href="#background">背景と課題</a></li><li><a href="#role">担当</a></li><li><a href="#tech">技術と構成</a></li><li><a href="#screens">画面構成</a></li><li><a href="#challenges">工夫した点</a></li><li><a href="#outcome">成果</a></li></ul>
+</div></section>
+
+<section id="background" style="padding-top:24px"><div class="wrap grid g2">
+<div class="prose"><p class="eyebrow">Background</p><h2>背景と課題</h2><p>対面や紙では、来場者が「聞きたいけど人前では聞きにくい」質問を拾いきれていませんでした。</p><p>QR コードからログインなしで匿名の質問を送れる「質問箱」と、運営が質問をテーマ別に集計してトークで紹介できる管理画面を作りました。後から Google フォームのようなアンケート回収モードも追加しています。</p></div>
+<div id="role" class="prose"><p class="eyebrow">My role</p><h2>担当したこと</h2><ul><li>画面設計（来場者向け 3 ステップの投稿・管理画面）と実装</li><li>Cloudflare（D1）から Firebase Hosting + Cloud Run + Firestore への基盤移行</li><li>運営アカウント・セッション管理、レート制限、冪等な再送制御の設計</li><li>GitHub Actions による自動デプロイと本番スモークテスト</li></ul></div>
+</div></section>
+
+<section id="tech"><div class="wrap">
+<p class="eyebrow">Tech</p>
+<h2>技術スタックと構成</h2>
+<div class="card arch" role="img" aria-label="システム構成図"><div class="node"><b>来場者・運営のブラウザ</b><span>Firebase Hosting（静的配信）</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Cloud Run（Express）</b><span>検証・レート制限・セッション</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Cloud Firestore</b><span>質問・回答・集計</span></div></div>
+<div class="card" style="margin-top:20px;padding:8px 16px;overflow-x:auto"><table class="stack"><tr><th>フロント</th><td>Next.js（静的エクスポート）/ React 19 / Tailwind CSS / 自作 UI 部品</td></tr><tr><th>API</th><td>Node.js + Express（Cloud Run）、Zod で入力検証、Helmet</td></tr><tr><th>データ</th><td>Cloud Firestore（質問・フォーム回答・集計カウンター・セッション）</td></tr><tr><th>認証</th><td>運営 ID + パスワード（scrypt）、Bearer セッショントークン</td></tr><tr><th>CI/CD</th><td>GitHub Actions → Cloud Run / Firebase Hosting に自動デプロイ</td></tr><tr><th>テスト</th><td>Node.js Test Runner、Playwright（E2E・UI ギャラリー）</td></tr></table></div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+<p class="eyebrow">Screens</p>
+<h2>画面構成（全 16 画面）</h2>
+<p class="note">ログインが必要なアプリのため、手元で起動して<b>架空のダミーデータ</b>で撮影しました。画像を押すと拡大し、← → キーで前後の画面に移れます。</p>
+<div style="margin-top:20px"><nav class="card sitemap" aria-label="画面構成"><ul><li><a class="group" href="#g0">来場者：質問を送る（ログイン不要）</a><span class="path">/?room=&lt;id&gt;</span><ul><li><a href="#s-pub-0-top">ルーム URL なしで開いたとき</a></li><li><a href="#s-pub-1-door">ルームの扉</a></li><li><a href="#s-pub-2-theme">① テーマを選ぶ</a></li><li><a href="#s-pub-3-write">② 質問を書く</a></li><li><a href="#s-pub-4-confirm">③ 確認して投函</a></li><li><a href="#s-pub-5-done">受付完了</a></li><li><a href="#s-pub-help">使い方</a></li><li><a href="#s-pub-form">フォーム回収モード</a></li></ul></li><li><a class="group" href="#g1">運営：管理画面</a><span class="path">/admin/</span><ul><li><a href="#s-admin-login">ログイン</a><span class="badge">PC</span></li><li><a href="#s-admin-questions">届いた質問</a><span class="badge">PC</span></li><li><a href="#s-admin-report">集計</a><span class="badge">PC</span></li><li><a href="#s-admin-settings">ルームの設定</a><span class="badge">PC</span></li><li><a href="#s-admin-rooms">ルーム一覧</a><span class="badge">PC</span></li><li><a href="#s-admin-share">募集ページを共有</a><span class="badge">PC</span></li><li><a href="#s-admin-account">アカウント</a><span class="badge">PC</span></li><li><a href="#s-admin-sp">管理画面（スマホ）</a></li></ul></li></ul></nav></div>
+<div class="screen-group" id="g0"><h3>来場者：質問を送る（ログイン不要）</h3><p>イベントごとのルーム URL（QR コード）から開きます。テーマを選ぶ → 便箋に書く → 確認して投函、の3ステップです。</p><div class="shots"><figure class="shot" id="s-pub-0-top">
+<button type="button" data-full="../assets/img/question-box/pub-0-top.webp" data-device="sp" data-caption="ルーム URL なしで開いたとき：主催者から案内されたリンクを開くよう案内。" aria-label="ルーム URL なしで開いたときを拡大"><img src="../assets/img/question-box/pub-0-top.webp" alt="ルーム URL なしで開いたとき" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>ルーム URL なしで開いたとき</b><span>主催者から案内されたリンクを開くよう案内。</span></figcaption></figure><figure class="shot" id="s-pub-1-door">
+<button type="button" data-full="../assets/img/question-box/pub-1-door.webp" data-device="sp" data-caption="ルームの扉：イベント名・受付状態・3ステップの進み具合。" aria-label="ルームの扉を拡大"><img src="../assets/img/question-box/pub-1-door.webp" alt="ルームの扉" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>ルームの扉</b><span>イベント名・受付状態・3ステップの進み具合。</span></figcaption></figure><figure class="shot" id="s-pub-2-theme">
+<button type="button" data-full="../assets/img/question-box/pub-2-theme.webp" data-device="sp" data-caption="① テーマを選ぶ：迷ったら「その他」で良いと案内。" aria-label="① テーマを選ぶを拡大"><img src="../assets/img/question-box/pub-2-theme.webp" alt="① テーマを選ぶ" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>① テーマを選ぶ</b><span>迷ったら「その他」で良いと案内。</span></figcaption></figure><figure class="shot" id="s-pub-3-write">
+<button type="button" data-full="../assets/img/question-box/pub-3-write.webp" data-device="sp" data-caption="② 質問を書く：1〜500文字。下書きは自動保存。氏名や連絡先を書かないよう注意書き。" aria-label="② 質問を書くを拡大"><img src="../assets/img/question-box/pub-3-write.webp" alt="② 質問を書く" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>② 質問を書く</b><span>1〜500文字。下書きは自動保存。氏名や連絡先を書かないよう注意書き。</span></figcaption></figure><figure class="shot" id="s-pub-4-confirm">
+<button type="button" data-full="../assets/img/question-box/pub-4-confirm.webp" data-device="sp" data-caption="③ 確認して投函：送ったあとは取り消せないことを明示。" aria-label="③ 確認して投函を拡大"><img src="../assets/img/question-box/pub-4-confirm.webp" alt="③ 確認して投函" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>③ 確認して投函</b><span>送ったあとは取り消せないことを明示。</span></figcaption></figure><figure class="shot" id="s-pub-5-done">
+<button type="button" data-full="../assets/img/question-box/pub-5-done.webp" data-device="sp" data-caption="受付完了：便箋が封筒に入り「受付」印が押される演出（動きを減らす設定では静止）。" aria-label="受付完了を拡大"><img src="../assets/img/question-box/pub-5-done.webp" alt="受付完了" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>受付完了</b><span>便箋が封筒に入り「受付」印が押される演出（動きを減らす設定では静止）。</span></figcaption></figure><figure class="shot" id="s-pub-help">
+<button type="button" data-full="../assets/img/question-box/pub-help.webp" data-device="sp" data-caption="使い方：誰が質問を見るのか・個人情報の扱いを説明。" aria-label="使い方を拡大"><img src="../assets/img/question-box/pub-help.webp" alt="使い方" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>使い方</b><span>誰が質問を見るのか・個人情報の扱いを説明。</span></figcaption></figure><figure class="shot" id="s-pub-form">
+<button type="button" data-full="../assets/img/question-box/pub-form.webp" data-device="sp" data-caption="フォーム回収モード：記述式・ラジオ・チェックボックス・目盛りなど6種類の設問に匿名で回答。" aria-label="フォーム回収モードを拡大"><img src="../assets/img/question-box/pub-form.webp" alt="フォーム回収モード" width="780" height="3454" loading="lazy" decoding="async"></button>
+<figcaption><b>フォーム回収モード</b><span>記述式・ラジオ・チェックボックス・目盛りなど6種類の設問に匿名で回答。</span></figcaption></figure></div></div><div class="screen-group" id="g1"><h3>運営：管理画面</h3><p>運営 ID とパスワードでログインします（撮影はブラウザ内のダミーデータだけで動くゲストモード）。</p><div class="shots"><figure class="shot" id="s-admin-sp">
+<button type="button" data-full="../assets/img/question-box/admin-sp.webp" data-device="sp" data-caption="管理画面（スマホ）：当日は運営もスマホで確認するため、下タブの配置に切り替わります。" aria-label="管理画面（スマホ）を拡大"><img src="../assets/img/question-box/admin-sp.webp" alt="管理画面（スマホ）" width="780" height="1688" loading="lazy" decoding="async"></button>
+<figcaption><b>管理画面（スマホ）</b><span>当日は運営もスマホで確認するため、下タブの配置に切り替わります。</span></figcaption></figure></div><div class="shots pc"><figure class="shot" id="s-admin-login">
+<button type="button" data-full="../assets/img/question-box/admin-login.webp" data-device="pc" data-caption="ログイン：運営 ID・パスワード。初回は本人がパスワードを変更。" aria-label="ログインを拡大"><img src="../assets/img/question-box/admin-login.webp" alt="ログイン" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>ログイン</b><span>運営 ID・パスワード。初回は本人がパスワードを変更。</span></figcaption></figure><figure class="shot" id="s-admin-questions">
+<button type="button" data-full="../assets/img/question-box/admin-questions.webp" data-device="pc" data-caption="届いた質問：テーマで絞り込み・並び替え、お気に入り、30秒ごとに自動更新。" aria-label="届いた質問を拡大"><img src="../assets/img/question-box/admin-questions.webp" alt="届いた質問" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>届いた質問</b><span>テーマで絞り込み・並び替え、お気に入り、30秒ごとに自動更新。</span></figcaption></figure><figure class="shot" id="s-admin-report">
+<button type="button" data-full="../assets/img/question-box/admin-report.webp" data-device="pc" data-caption="集計：テーマ別・経路別（Web / Instagram）・日別の件数。" aria-label="集計を拡大"><img src="../assets/img/question-box/admin-report.webp" alt="集計" width="1600" height="1301" loading="lazy" decoding="async"></button>
+<figcaption><b>集計</b><span>テーマ別・経路別（Web / Instagram）・日別の件数。</span></figcaption></figure><figure class="shot" id="s-admin-settings">
+<button type="button" data-full="../assets/img/question-box/admin-settings.webp" data-device="pc" data-caption="ルームの設定：受付の開始・停止、質問箱／フォーム回収の切り替え、設問の編集。" aria-label="ルームの設定を拡大"><img src="../assets/img/question-box/admin-settings.webp" alt="ルームの設定" width="1600" height="1920" loading="lazy" decoding="async"></button>
+<figcaption><b>ルームの設定</b><span>受付の開始・停止、質問箱／フォーム回収の切り替え、設問の編集。</span></figcaption></figure><figure class="shot" id="s-admin-rooms">
+<button type="button" data-full="../assets/img/question-box/admin-rooms.webp" data-device="pc" data-caption="ルーム一覧：受付中・終了・ごみ箱でルームを管理。" aria-label="ルーム一覧を拡大"><img src="../assets/img/question-box/admin-rooms.webp" alt="ルーム一覧" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>ルーム一覧</b><span>受付中・終了・ごみ箱でルームを管理。</span></figcaption></figure><figure class="shot" id="s-admin-share">
+<button type="button" data-full="../assets/img/question-box/admin-share.webp" data-device="pc" data-caption="募集ページを共有：URL と QR コード、経路別のリンク。" aria-label="募集ページを共有を拡大"><img src="../assets/img/question-box/admin-share.webp" alt="募集ページを共有" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>募集ページを共有</b><span>URL と QR コード、経路別のリンク。</span></figcaption></figure><figure class="shot" id="s-admin-account">
+<button type="button" data-full="../assets/img/question-box/admin-account.webp" data-device="pc" data-caption="アカウント：ログイン中の担当者とログアウト。" aria-label="アカウントを拡大"><img src="../assets/img/question-box/admin-account.webp" alt="アカウント" width="1600" height="1000" loading="lazy" decoding="async"></button>
+<figcaption><b>アカウント</b><span>ログイン中の担当者とログアウト。</span></figcaption></figure></div></div>
+</div></section>
+
+<section id="challenges"><div class="wrap">
+<p class="eyebrow">Challenges</p>
+<h2>難しかった点と工夫</h2>
+<div class="grid"><article class="card challenge"><h3>会場の不安定な通信でも、質問が二重にも消えもしない</h3><dl><dt>課題</dt><dd>送信ボタンを押したあとに通信が切れると、「届いたか分からないので再送 → 二重投稿」か「諦めて消える」になります。</dd><dt>解決</dt><dd>送信ごとに requestId を付けてサーバー側で冪等に処理し、同じ requestId の再送は同じ結果を返すようにしました。下書きはタブ内に保存し、送信結果が分からないときは「送信結果を確認」ボタンで同じ内容を安全に再確認できます。同じルームへの投稿はサーバー内で順番待ちにし、混雑で処理しなかった場合（保存されていない）と区別してエラーを返します。</dd></dl></article><article class="card challenge"><h3>サーバーを持たない構成から、運用しやすい構成へ移行</h3><dl><dt>課題</dt><dd>最初の Cloudflare（D1）構成では、運営アカウントの管理やバックアップ、監視が手作業でした。</dd><dt>解決</dt><dd>Firebase Hosting + Cloud Run + Firestore を同じ Google Cloud プロジェクトにまとめ、移行スクリプトは dry-run と本実行を分けて検証してから切り替えました。API の URL は公開せず、デプロイは GitHub Actions、本番確認はスモークテストのスクリプトで行います。</dd></dl></article></div>
+</div></section>
+
+<section id="outcome"><div class="wrap prose">
+<p class="eyebrow">Outcome</p>
+<h2>成果・リンク</h2>
+<ul><li>大学のオープンキャンパスで本番運用中。運営責任者が担当者を追加・停止できる形にし、開発者がいなくても運用できるようにしました。</li></ul>
+<div class="hero-links"><a class="btn ghost" href="https://meigaku-question-box.web.app/">質問を送る画面（本番） ↗</a></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap pager">
+<a href="tetra.html">← Tetra</a>
+<a href="../index.html#works">作品一覧</a>
+<a href="numbered-ticket.html">個別相談 整理券システム →</a>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>掲載しているスクリーンショットは、各アプリを手元で起動し、架空のダミーデータで撮影したものです。実在の人物・団体の個人情報は含みません。</p>
+<p>© Kounosuke</p>
+</div></footer>
+<script src="../assets/js/lightbox.js" defer></script>
+</body>
+</html>
