@@ -1,0 +1,134 @@
+{
+ "otter-fish": {
+  "h": 509,
+  "w": 353
+ },
+ "otter-hi": {
+  "h": 518,
+  "w": 470
+ },
+ "otter-peek": {
+  "h": 520,
+  "w": 391
+ },
+ "otter-pray": {
+  "h": 515,
+  "w": 400
+ },
+ "otter-shell": {
+  "h": 520,
+  "w": 639
+ },
+ "otter-sleep": {
+  "h": 408,
+  "w": 639
+ },
+ "otter-wave": {
+  "h": 515,
+  "w": 481
+ },
+ "otter-wow": {
+  "h": 520,
+  "w": 395
+ },
+ "penguin-fish": {
+  "h": 471,
+  "w": 357
+ },
+ "penguin-hooray": {
+  "h": 505,
+  "w": 425
+ },
+ "penguin-lie": {
+  "h": 325,
+  "w": 598
+ },
+ "penguin-peek": {
+  "h": 491,
+  "w": 377
+ },
+ "penguin-shy": {
+  "h": 486,
+  "w": 355
+ },
+ "penguin-sleep": {
+  "h": 330,
+  "w": 536
+ },
+ "penguin-wave": {
+  "h": 486,
+  "w": 422
+ },
+ "penguin-wow": {
+  "h": 497,
+  "w": 371
+ },
+ "person-angry": {
+  "h": 520,
+  "w": 470
+ },
+ "person-calm": {
+  "h": 520,
+  "w": 471
+ },
+ "person-doubt": {
+  "h": 520,
+  "w": 473
+ },
+ "person-fist": {
+  "h": 520,
+  "w": 454
+ },
+ "person-hello": {
+  "h": 520,
+  "w": 473
+ },
+ "person-laugh": {
+  "h": 520,
+  "w": 468
+ },
+ "person-peace": {
+  "h": 520,
+  "w": 486
+ },
+ "person-sad": {
+  "h": 520,
+  "w": 472
+ },
+ "person-shy": {
+  "h": 520,
+  "w": 532
+ },
+ "person-sigh": {
+  "h": 520,
+  "w": 474
+ },
+ "person-sleepy": {
+  "h": 520,
+  "w": 473
+ },
+ "person-smile": {
+  "h": 520,
+  "w": 473
+ },
+ "person-smug": {
+  "h": 520,
+  "w": 472
+ },
+ "person-surprised": {
+  "h": 520,
+  "w": 474
+ },
+ "person-thinking": {
+  "h": 520,
+  "w": 416
+ },
+ "person-wink": {
+  "h": 520,
+  "w": 473
+ },
+ "person-worried": {
+  "h": 520,
+  "w": 426
+ }
+}
