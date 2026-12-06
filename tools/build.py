@@ -14,6 +14,11 @@ from html import escape as e
 from content import PROFILE, SKILLS, WORKS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def ver(rel):
+    """ファイル内容のハッシュ。CSS/JS を変えたら URL も変わり、古いキャッシュが使われない。"""
+    return format(zlib.crc32((ROOT / rel).read_bytes()), "08x")
 MANIFEST = json.loads((ROOT / "assets/img/manifest.json").read_text(encoding="utf-8"))
 SITE_TITLE = f"{PROFILE['name']} | Portfolio"
 
@@ -95,7 +100,7 @@ def page(title, body, depth=0, desc="", index=False):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
 {FONTS}
-<link rel="stylesheet" href="{up}assets/css/style.css">
+<link rel="stylesheet" href="{up}assets/css/style.css?v={ver('assets/css/style.css')}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -113,7 +118,7 @@ def page(title, body, depth=0, desc="", index=False):
 <p>© {e(PROFILE['name_en'])}</p>
 </footer>
 </div>
-<script src="{up}assets/js/site.js" defer></script>
+<script src="{up}assets/js/site.js?v={ver('assets/js/site.js')}" defer></script>
 </body>
 </html>
 """
