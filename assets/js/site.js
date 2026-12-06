@@ -79,10 +79,12 @@
   const card = document.querySelector('[data-daycard]');
   if (!card) return;
   const d = new Date();
-  const set = (k, v) => { const el = card.querySelector(`[data-dc="${k}"]`); if (el) el.textContent = v; };
+  // 日めくりと、はがきの消印の両方を書き換える
+  const set = (k, v) => document.querySelectorAll(`[data-dc="${k}"]`).forEach((el) => { el.textContent = v; });
   set('mon', ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][d.getMonth()]);
   set('day', String(d.getDate()).padStart(2, '0'));
   set('wd', '日月火水木金土'[d.getDay()] + '曜日');
+  set('year', String(d.getFullYear()));
 })();
 
 // 手描きの下線・丸囲み：画面に入ったら描く（動きを減らす設定では CSS 側が最初から描かれた状態にする）

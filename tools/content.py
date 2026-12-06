@@ -40,13 +40,16 @@ PROFILE = {
     ],
 }
 
+# 持ちもの（技術）。3 つ目が True の行は「AI と作る」の札を付ける。
+SKILLS_LEAD = ("自分の手で書けるのは一番上の言語です。アプリのコードは Claude Code などの AI と一緒に書いています。"
+               "私は業務の整理・要件定義・設計・レビュー・テストを受け持っています。")
 SKILLS = [
-    ("言語", "TypeScript / JavaScript / SQL / Python / LaTeX"),
-    ("フロント", "React 19, Next.js (App Router), Vite, Tailwind CSS, PWA（Service Worker・オフライン対応）"),
-    ("バックエンド", "Node.js (Express), Cloud Functions for Firebase, Firestore, Security Rules"),
-    ("インフラ", "Google Cloud（Cloud Run, Secret Manager, Identity Platform）, Firebase Hosting, GitHub Actions, Workload Identity Federation"),
-    ("品質", "Vitest, Playwright, Firebase Emulator によるルール・関数・E2E テスト, 負荷シナリオ"),
-    ("進め方", "業務の棚卸し → 要件定義 → 設計書 → 段階的リリース。Claude Code などの AI コーディング支援を設計レビューとテスト作成に活用"),
+    ("自分で書ける言語", "Python / C / MATLAB / HTML / LaTeX", False),
+    ("フロント", "TypeScript, React 19, Next.js (App Router), Vite, Tailwind CSS, PWA（Service Worker・オフライン対応）", True),
+    ("バックエンド", "Node.js (Express), Cloud Functions for Firebase, Firestore, Security Rules", True),
+    ("インフラ", "Google Cloud（Cloud Run, Secret Manager, Identity Platform）, Firebase Hosting, GitHub Actions, Workload Identity Federation", True),
+    ("テスト", "Vitest, Playwright, Firebase Emulator によるルール・関数・E2E テスト, 負荷シナリオ", True),
+    ("進め方", "業務の棚卸し → 要件定義 → 設計書 → AI と実装・レビュー → テスト → 段階的リリース", False),
 ]
 
 # ------------------------------------------------------------------ 作品

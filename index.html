@@ -11,7 +11,7 @@
 <meta property="og:description" content="大学の団体・サークルで「紙・LINE・スプレッドシートで回していた運営」を、現場の人が迷わず使える Web アプリに置き換えてきました。業務の棚卸しから要件定義・設計・実装・テスト・本番運用までを一人またはチームで担当しています。">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&amp;family=Zen+Kurenaido&amp;family=Klee+One:wght@600&amp;family=Caveat:wght@600;700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=3869ce10">
+<link rel="stylesheet" href="assets/css/style.css?v=2fcf8f46">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -19,7 +19,7 @@
 <a class="skip" href="#main">本文へ移動</a>
 <header class="site-header">
 <a class="brand" href="#top"><span class="brand-en scrib">Konosuke's note</span><span class="brand-ja hand">入内嶋 幸之助の開発ノート</span></a>
-<nav class="site-nav" aria-label="サイト内"><a class="tab-pink" href="#works">作品</a><a class="tab-mint" href="#about">わたし</a><a class="tab-blue" href="#skills">技術</a><a class="tab-yellow" href="#contact">連絡先</a><div class="daycard" data-daycard><div class="dc-mon scrib" data-dc="mon">DEC</div><div class="dc-day scrib num" data-dc="day">06</div><div class="dc-wd hand" data-dc="wd">日曜日</div></div></nav>
+<nav class="site-nav" aria-label="サイト内"><a class="tab-pink" href="#works">作品</a><a class="tab-mint" href="#about">わたし</a><a class="tab-blue" href="#skills">技術</a><a class="tab-yellow" href="#contact">連絡先</a><div class="daycard" data-daycard><div class="dc-mon scrib" data-dc="mon">DEC</div><div class="dc-day scrib num" data-dc="day">07</div><div class="dc-wd hand" data-dc="wd">月曜日</div></div></nav>
 </header>
 <main id="main">
 <section id="top" class="hero">
@@ -109,13 +109,41 @@
 </section>
 
 <section id="skills" class="sec">
-<div class="sec-head"><span class="no scrib" aria-hidden="true"><svg class="scribble circle" aria-hidden="true" viewBox="0 0 74 64"><path class="draw" pathLength="1" d="M38 5 C58 3 70 17 68 33 C66 50 52 60 34 59 C15 58 4 45 6 29 C8 14 22 6 42 4 C52 3 58 6 62 10"/></svg><span>03</span></span><h2><span class="j" style="--y:1.0px;--r:-1.4deg">持</span><span class="j" style="--y:0.9px;--r:-1.1deg">ち</span><span class="j" style="--y:-1.0px;--r:-1.5deg">も</span><span class="j" style="--y:0.9px;--r:2.0deg">の</span><span class="j" style="--y:1.2px;--r:1.8deg">（</span><span class="j" style="--y:-0.5px;--r:-1.9deg">技</span><span class="j" style="--y:0.6px;--r:1.2deg">術</span><span class="j" style="--y:0.7px;--r:-0.4deg">）</span></h2></div>
-<ul class="skill-list"><li><b><span aria-hidden="true">☑ </span>言語</b><span>TypeScript / JavaScript / SQL / Python / LaTeX</span></li><li><b><span aria-hidden="true">☑ </span>フロント</b><span>React 19, Next.js (App Router), Vite, Tailwind CSS, PWA（Service Worker・オフライン対応）</span></li><li><b><span aria-hidden="true">☑ </span>バックエンド</b><span>Node.js (Express), Cloud Functions for Firebase, Firestore, Security Rules</span></li><li><b><span aria-hidden="true">☑ </span>インフラ</b><span>Google Cloud（Cloud Run, Secret Manager, Identity Platform）, Firebase Hosting, GitHub Actions, Workload Identity Federation</span></li><li><b><span aria-hidden="true">☑ </span>品質</b><span>Vitest, Playwright, Firebase Emulator によるルール・関数・E2E テスト, 負荷シナリオ</span></li><li><b><span aria-hidden="true">☑ </span>進め方</b><span>業務の棚卸し → 要件定義 → 設計書 → 段階的リリース。Claude Code などの AI コーディング支援を設計レビューとテスト作成に活用</span></li></ul>
+<div class="sec-head"><span class="no scrib" aria-hidden="true"><svg class="scribble circle" aria-hidden="true" viewBox="0 0 74 64"><path class="draw" pathLength="1" d="M38 5 C58 3 70 17 68 33 C66 50 52 60 34 59 C15 58 4 45 6 29 C8 14 22 6 42 4 C52 3 58 6 62 10"/></svg><span>03</span></span><h2><span class="j" style="--y:1.0px;--r:-1.4deg">持</span><span class="j" style="--y:0.9px;--r:-1.1deg">ち</span><span class="j" style="--y:-1.0px;--r:-1.5deg">も</span><span class="j" style="--y:0.9px;--r:2.0deg">の</span><span class="j" style="--y:1.2px;--r:1.8deg">（</span><span class="j" style="--y:-0.5px;--r:-1.9deg">技</span><span class="j" style="--y:0.6px;--r:1.2deg">術</span><span class="j" style="--y:0.7px;--r:-0.4deg">）</span></h2><p class="sec-lead hand">自分の手で書けるのは一番上の言語です。アプリのコードは Claude Code などの AI と一緒に書いています。私は業務の整理・要件定義・設計・レビュー・テストを受け持っています。</p></div>
+<ul class="skill-list"><li><b><svg class="scribble tick" aria-hidden="true" viewBox="0 0 32 30"><path class="box" d="M3 3.4 L25.1 3 L26 24.7 L4.2 26 Z"/><path class="draw" pathLength="1" d="M7 14.3 C9 16 11 19 12 22 C15 14 20 7 29.0 1"/><path class="draw grain" pathLength="1" d="M7 14.3 C9 16 11 19 12 22 C15 14 20 7 29.0 1" transform="translate(.8 .6)"/></svg><span>自分で書ける言語</span></b><span>Python / C / MATLAB / HTML / LaTeX</span></li><li><b><svg class="scribble tick" aria-hidden="true" viewBox="0 0 32 30"><path class="box" d="M3 4.2 L24.8 3 L26 25.2 L3.3 26 Z"/><path class="draw" pathLength="1" d="M7 14.8 C9 16 11 19 12 22 C15 14 20 7 30.8 1"/><path class="draw grain" pathLength="1" d="M7 14.8 C9 16 11 19 12 22 C15 14 20 7 30.8 1" transform="translate(.8 .6)"/></svg><span>フロント</span><small class="ai-tag hand">AI と</small></b><span>TypeScript, React 19, Next.js (App Router), Vite, Tailwind CSS, PWA（Service Worker・オフライン対応）</span></li><li><b><svg class="scribble tick" aria-hidden="true" viewBox="0 0 32 30"><path class="box" d="M3 4.1 L25.7 3 L26 26.1 L3.5 26 Z"/><path class="draw" pathLength="1" d="M7 14.6 C9 16 11 19 12 22 C15 14 20 7 30.5 1"/><path class="draw grain" pathLength="1" d="M7 14.6 C9 16 11 19 12 22 C15 14 20 7 30.5 1" transform="translate(.8 .6)"/></svg><span>バックエンド</span><small class="ai-tag hand">AI と</small></b><span>Node.js (Express), Cloud Functions for Firebase, Firestore, Security Rules</span></li><li><b><svg class="scribble tick" aria-hidden="true" viewBox="0 0 32 30"><path class="box" d="M3 4.5 L25.8 3 L26 24.2 L5.2 26 Z"/><path class="draw" pathLength="1" d="M7 13.3 C9 16 11 19 12 22 C15 14 20 7 30.4 1"/><path class="draw grain" pathLength="1" d="M7 13.3 C9 16 11 19 12 22 C15 14 20 7 30.4 1" transform="translate(.8 .6)"/></svg><span>インフラ</span><small class="ai-tag hand">AI と</small></b><span>Google Cloud（Cloud Run, Secret Manager, Identity Platform）, Firebase Hosting, GitHub Actions, Workload Identity Federation</span></li><li><b><svg class="scribble tick" aria-hidden="true" viewBox="0 0 32 30"><path class="box" d="M3 2.8 L24.1 3 L26 24.7 L4.4 26 Z"/><path class="draw" pathLength="1" d="M7 13.1 C9 16 11 19 12 22 C15 14 20 7 29.1 1"/><path class="draw grain" pathLength="1" d="M7 13.1 C9 16 11 19 12 22 C15 14 20 7 29.1 1" transform="translate(.8 .6)"/></svg><span>テスト</span><small class="ai-tag hand">AI と</small></b><span>Vitest, Playwright, Firebase Emulator によるルール・関数・E2E テスト, 負荷シナリオ</span></li><li><b><svg class="scribble tick" aria-hidden="true" viewBox="0 0 32 30"><path class="box" d="M3 4.3 L24.8 3 L26 25.5 L3.0 26 Z"/><path class="draw" pathLength="1" d="M7 14.5 C9 16 11 19 12 22 C15 14 20 7 29.7 1"/><path class="draw grain" pathLength="1" d="M7 14.5 C9 16 11 19 12 22 C15 14 20 7 29.7 1" transform="translate(.8 .6)"/></svg><span>進め方</span></b><span>業務の棚卸し → 要件定義 → 設計書 → AI と実装・レビュー → テスト → 段階的リリース</span></li></ul>
 </section>
 
 <section id="contact" class="sec contact">
 <div class="postcard">
-<span class="stamp-box scrib" aria-hidden="true">04</span>
+<div class="pstamp-wrap" aria-hidden="true">
+<div class="pstamp-shadow"><div class="pstamp"><div class="pstamp-in"><svg class="pstamp-art" viewBox="0 0 90 116" aria-hidden="true">
+<defs>
+<pattern id="ps-hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V3"/></pattern>
+<pattern id="ps-sky" width="4" height="2.2" patternUnits="userSpaceOnUse"><path d="M0 1.1H4"/></pattern>
+<clipPath id="ps-oval"><ellipse cx="45" cy="50" rx="27" ry="33"/></clipPath>
+</defs>
+<rect class="ps-bg" x="0" y="0" width="90" height="116"/>
+<rect class="ps-hatch" x="4" y="4" width="82" height="108"/>
+<rect class="ps-frame" x="2.5" y="2.5" width="85" height="111"/>
+<rect class="ps-frame thin" x="5.5" y="5.5" width="79" height="105"/>
+<g class="ps-corner"><circle cx="9.5" cy="9.5" r="2.6"/><circle cx="80.5" cy="9.5" r="2.6"/><circle cx="9.5" cy="106.5" r="2.6"/><circle cx="80.5" cy="106.5" r="2.6"/></g>
+<ellipse class="ps-oval-bg" cx="45" cy="50" rx="30" ry="36"/>
+<g clip-path="url(#ps-oval)"><rect class="ps-sky" x="10" y="10" width="70" height="80"/>
+<path class="ps-hill" d="M14 72 C26 64 36 70 46 66 C58 62 66 68 78 64 V90 H14 Z"/></g>
+<ellipse class="ps-ring" cx="45" cy="50" rx="30" ry="36"/>
+<ellipse class="ps-ring thin" cx="45" cy="50" rx="27" ry="33"/>
+<g class="ps-nib" transform="rotate(-18 45 48)">
+<path d="M45 22 C53 34 56 44 54 56 L49 64 H41 L36 56 C34 44 37 34 45 22 Z"/>
+<path class="ps-line" d="M45 40 V64"/>
+<circle class="ps-hole" cx="45" cy="40" r="2.4"/>
+<path class="ps-collar" d="M40 64 H50 V72 H40 Z"/>
+</g>
+<g class="ps-laurel"><ellipse cx="13.1" cy="67.7" rx="4.2" ry="1.7" transform="rotate(290 13.1 67.7)"/><ellipse cx="16.8" cy="76.4" rx="4.2" ry="1.7" transform="rotate(304 16.8 76.4)"/><ellipse cx="22.2" cy="83.7" rx="4.2" ry="1.7" transform="rotate(318 22.2 83.7)"/><ellipse cx="29.0" cy="89.3" rx="4.2" ry="1.7" transform="rotate(332 29.0 89.3)"/><ellipse cx="36.8" cy="92.8" rx="4.2" ry="1.7" transform="rotate(346 36.8 92.8)"/><ellipse cx="45.0" cy="94.0" rx="4.2" ry="1.7" transform="rotate(360 45.0 94.0)"/><ellipse cx="53.2" cy="92.8" rx="4.2" ry="1.7" transform="rotate(374 53.2 92.8)"/><ellipse cx="76.9" cy="67.7" rx="4.2" ry="1.7" transform="rotate(250 76.9 67.7)"/><ellipse cx="73.2" cy="76.4" rx="4.2" ry="1.7" transform="rotate(236 73.2 76.4)"/><ellipse cx="67.8" cy="83.7" rx="4.2" ry="1.7" transform="rotate(222 67.8 83.7)"/><ellipse cx="61.0" cy="89.3" rx="4.2" ry="1.7" transform="rotate(208 61.0 89.3)"/><ellipse cx="53.2" cy="92.8" rx="4.2" ry="1.7" transform="rotate(194 53.2 92.8)"/><ellipse cx="45.0" cy="94.0" rx="4.2" ry="1.7" transform="rotate(180 45.0 94.0)"/><ellipse cx="36.8" cy="92.8" rx="4.2" ry="1.7" transform="rotate(166 36.8 92.8)"/></g>
+<path class="ps-ribbon" d="M14 94 H76 L72 100 L76 106 H14 L18 100 Z"/>
+<g class="ps-star"><path d="M45 97.2 l.9 1.9 2.1.3 -1.5 1.4 .4 2.1 -1.9 -1 -1.9 1 .4 -2.1 -1.5 -1.4 2.1 -.3Z"/><circle cx="33" cy="100" r="1"/><circle cx="57" cy="100" r="1"/></g>
+</svg></div></div></div>
+<div class="postmark"><span class="pm-mon scrib" data-dc="mon">DEC</span><span class="pm-day scrib" data-dc="day">07</span><span class="pm-year scrib" data-dc="year">2026</span></div>
+</div>
 <div class="sec-head"><span class="no scrib" aria-hidden="true"><svg class="scribble circle" aria-hidden="true" viewBox="0 0 74 64"><path class="draw" pathLength="1" d="M38 5 C58 3 70 17 68 33 C66 50 52 60 34 59 C15 58 4 45 6 29 C8 14 22 6 42 4 C52 3 58 6 62 10"/></svg><span>04</span></span><h2><span class="j" style="--y:0.2px;--r:-1.0deg">お</span><span class="j" style="--y:-1.2px;--r:0.4deg">便</span><span class="j" style="--y:-0.4px;--r:-1.3deg">り</span><span class="j" style="--y:0.8px;--r:0.6deg">は</span><span class="j" style="--y:1.0px;--r:1.4deg">こ</span><span class="j" style="--y:-0.4px;--r:-1.4deg">ち</span><span class="j" style="--y:0.4px;--r:1.5deg">ら</span></h2></div>
 <p class="hand contact-lead">コードはいずれも団体の運用システムのため非公開です（整理券システムを除く）。面接などの場で、画面共有しながら設計や実装を説明できます。</p>
 <div class="actions"><a class="btn" href="https://github.com/Kounosuke0100">GitHub<span aria-hidden="true">↗</span></a><a class="btn ghost" href="mailto:24ms1009@meijigakuin.ac.jp">メールで連絡<span aria-hidden="true">→</span></a></div>
@@ -127,6 +155,6 @@
 <p>© IRIUCHISHIMA Konosuke</p>
 </footer>
 </div>
-<script src="assets/js/site.js?v=0c7f57ed" defer></script>
+<script src="assets/js/site.js?v=5f468fe0" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ import re
 import zlib
 from html import escape as e
 
-from content import PROFILE, SKILLS, WORKS
+from content import PROFILE, SKILLS, SKILLS_LEAD, WORKS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -29,6 +29,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '&amp;family=Zen+Kurenaido&amp;family=Klee+One:wght@600&amp;family=Caveat:wght@600;700&amp;display=swap">')
 NAV = [("works", "作品", "pink"), ("about", "わたし", "mint"), ("skills", "技術", "blue"), ("contact", "連絡先", "yellow")]
 BRAND = "Konosuke's note"
+TODAY = datetime.date.today()
 MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 WEEKDAYS = "月火水木金土日"  # date.weekday() の並び
 CARD_COLORS = ["pink", "mint", "blue", "yellow"]   # 作品ごとの色（インデックスタブ・ケースの帯）
@@ -204,7 +205,20 @@ def build_index():
 </a>
 <span class="sticker hand n-{NOTE_COLORS[(i + 1) % 4]}" aria-hidden="true">{e(w['sticker'])}</span>
 </li>""")
-    skills = "".join(f'<li><b><span aria-hidden="true">☑ </span>{e(k)}</b><span>{e(v)}</span></li>' for k, v in SKILLS)
+    def tick(i):
+        """手描きの四角と、赤鉛筆のチェック。行ごとに少しずつ形を変える。"""
+        rng = random.Random(i * 7 + 3)
+        j = lambda: f"{rng.uniform(-1.2, 1.2):.1f}"
+        box = f"M3 {4+float(j()):.1f} L{25+float(j()):.1f} 3 L26 {25+float(j()):.1f} L{4+float(j()):.1f} 26 Z"
+        chk = f"M7 {14+float(j()):.1f} C9 16 11 19 12 22 C15 14 20 7 {30+float(j()):.1f} 1"
+        return ('<svg class="scribble tick" aria-hidden="true" viewBox="0 0 32 30">'
+                f'<path class="box" d="{box}"/>'
+                f'<path class="draw" pathLength="1" d="{chk}"/>'
+                f'<path class="draw grain" pathLength="1" d="{chk}" transform="translate(.8 .6)"/></svg>')
+
+    skills = "".join(
+        f'<li><b>{tick(i)}<span>{e(k)}</span>{"<small class=\"ai-tag hand\">AI と</small>" if ai else ""}</b><span>{e(v)}</span></li>'
+        for i, (k, v, ai) in enumerate(SKILLS))
     total_screens = sum(screen_count(w) for w in WORKS)
     stats = PROFILE["stats"] + [(f"{total_screens}画面", "スクリーンショットで解説")]
 
@@ -265,13 +279,41 @@ def build_index():
 </section>
 
 <section id="skills" class="sec">
-{sec_head('03', '持ちもの（技術）')}
+{sec_head('03', '持ちもの（技術）', e(SKILLS_LEAD))}
 <ul class="skill-list">{skills}</ul>
 </section>
 
 <section id="contact" class="sec contact">
 <div class="postcard">
-<span class="stamp-box scrib" aria-hidden="true">04</span>
+<div class="pstamp-wrap" aria-hidden="true">
+<div class="pstamp-shadow"><div class="pstamp"><div class="pstamp-in"><svg class="pstamp-art" viewBox="0 0 90 116" aria-hidden="true">
+<defs>
+<pattern id="ps-hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V3"/></pattern>
+<pattern id="ps-sky" width="4" height="2.2" patternUnits="userSpaceOnUse"><path d="M0 1.1H4"/></pattern>
+<clipPath id="ps-oval"><ellipse cx="45" cy="50" rx="27" ry="33"/></clipPath>
+</defs>
+<rect class="ps-bg" x="0" y="0" width="90" height="116"/>
+<rect class="ps-hatch" x="4" y="4" width="82" height="108"/>
+<rect class="ps-frame" x="2.5" y="2.5" width="85" height="111"/>
+<rect class="ps-frame thin" x="5.5" y="5.5" width="79" height="105"/>
+<g class="ps-corner"><circle cx="9.5" cy="9.5" r="2.6"/><circle cx="80.5" cy="9.5" r="2.6"/><circle cx="9.5" cy="106.5" r="2.6"/><circle cx="80.5" cy="106.5" r="2.6"/></g>
+<ellipse class="ps-oval-bg" cx="45" cy="50" rx="30" ry="36"/>
+<g clip-path="url(#ps-oval)"><rect class="ps-sky" x="10" y="10" width="70" height="80"/>
+<path class="ps-hill" d="M14 72 C26 64 36 70 46 66 C58 62 66 68 78 64 V90 H14 Z"/></g>
+<ellipse class="ps-ring" cx="45" cy="50" rx="30" ry="36"/>
+<ellipse class="ps-ring thin" cx="45" cy="50" rx="27" ry="33"/>
+<g class="ps-nib" transform="rotate(-18 45 48)">
+<path d="M45 22 C53 34 56 44 54 56 L49 64 H41 L36 56 C34 44 37 34 45 22 Z"/>
+<path class="ps-line" d="M45 40 V64"/>
+<circle class="ps-hole" cx="45" cy="40" r="2.4"/>
+<path class="ps-collar" d="M40 64 H50 V72 H40 Z"/>
+</g>
+<g class="ps-laurel"><ellipse cx="13.1" cy="67.7" rx="4.2" ry="1.7" transform="rotate(290 13.1 67.7)"/><ellipse cx="16.8" cy="76.4" rx="4.2" ry="1.7" transform="rotate(304 16.8 76.4)"/><ellipse cx="22.2" cy="83.7" rx="4.2" ry="1.7" transform="rotate(318 22.2 83.7)"/><ellipse cx="29.0" cy="89.3" rx="4.2" ry="1.7" transform="rotate(332 29.0 89.3)"/><ellipse cx="36.8" cy="92.8" rx="4.2" ry="1.7" transform="rotate(346 36.8 92.8)"/><ellipse cx="45.0" cy="94.0" rx="4.2" ry="1.7" transform="rotate(360 45.0 94.0)"/><ellipse cx="53.2" cy="92.8" rx="4.2" ry="1.7" transform="rotate(374 53.2 92.8)"/><ellipse cx="76.9" cy="67.7" rx="4.2" ry="1.7" transform="rotate(250 76.9 67.7)"/><ellipse cx="73.2" cy="76.4" rx="4.2" ry="1.7" transform="rotate(236 73.2 76.4)"/><ellipse cx="67.8" cy="83.7" rx="4.2" ry="1.7" transform="rotate(222 67.8 83.7)"/><ellipse cx="61.0" cy="89.3" rx="4.2" ry="1.7" transform="rotate(208 61.0 89.3)"/><ellipse cx="53.2" cy="92.8" rx="4.2" ry="1.7" transform="rotate(194 53.2 92.8)"/><ellipse cx="45.0" cy="94.0" rx="4.2" ry="1.7" transform="rotate(180 45.0 94.0)"/><ellipse cx="36.8" cy="92.8" rx="4.2" ry="1.7" transform="rotate(166 36.8 92.8)"/></g>
+<path class="ps-ribbon" d="M14 94 H76 L72 100 L76 106 H14 L18 100 Z"/>
+<g class="ps-star"><path d="M45 97.2 l.9 1.9 2.1.3 -1.5 1.4 .4 2.1 -1.9 -1 -1.9 1 .4 -2.1 -1.5 -1.4 2.1 -.3Z"/><circle cx="33" cy="100" r="1"/><circle cx="57" cy="100" r="1"/></g>
+</svg></div></div></div>
+<div class="postmark"><span class="pm-mon scrib" data-dc="mon">{MONTHS[TODAY.month - 1]}</span><span class="pm-day scrib" data-dc="day">{TODAY.day:02d}</span><span class="pm-year scrib" data-dc="year">{TODAY.year}</span></div>
+</div>
 {sec_head('04', 'お便りはこちら')}
 <p class="hand contact-lead">{e(PROFILE['contact_lead'])}</p>
 <div class="actions">{''.join(contact)}</div>
