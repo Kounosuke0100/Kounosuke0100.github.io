@@ -38,7 +38,7 @@ NOTE_COLORS = ["yellow", "mint", "blue", "pink"]    # 付箋の色
 UNDERLINE_SVG = ('<svg class="scribble underline" aria-hidden="true" width="300" height="24" viewBox="0 0 300 24">'
                  '<path class="draw" pathLength="1" d="M4 16 C60 4 120 22 180 10 S260 8 296 14"/></svg>')
 CIRCLE_SVG = ('<svg class="scribble circle" aria-hidden="true" viewBox="0 0 74 64">'
-              '<path class="draw" pathLength="1" d="M38 5 C58 3 70 17 68 33 C66 50 52 60 34 59 C15 58 4 45 6 29 C8 14 22 6 42 4 C52 3 58 6 62 10"/></svg>')
+              '<path class="draw" pathLength="1" d="M30 59 C48 61 66 52 68 33 C70 16 56 4 38 5 C20 6 6 15 6 30 C6 47 20 58 36 59 C46 59 54 55 58 51"/></svg>')
 
 
 def jit(html, deg, px):
