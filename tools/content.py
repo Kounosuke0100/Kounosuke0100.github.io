@@ -8,11 +8,11 @@
 # ------------------------------------------------------------------ プロフィール
 # ★公開前に書き換えてください（氏名・所属・連絡先）
 PROFILE = {
-    "name": "Kounosuke",
-    "name_en": "Kounosuke",
-    "affiliation": "大学在学中（所属・学年をここに記入）",
+    "name": "入内嶋 幸之助",
+    "name_en": "IRIUCHISHIMA Konosuke",
+    "affiliation": "明治学院大学 情報数理学部 情報数理学科 3年（2024年入学）",
     "github": "https://github.com/Kounosuke0100",
-    "email": "",  # 載せる場合のみ記入（例: "you@example.com"）
+    "email": "24ms1009@meijigakuin.ac.jp",
     "summary": (
         "大学の団体・サークルで「紙・LINE・スプレッドシートで回していた運営」を、"
         "現場の人が迷わず使える Web アプリに置き換えてきました。"
@@ -184,7 +184,7 @@ WORKS = [
         "thumb": "p-calendar",
         "tags": ["Next.js", "React 19", "TypeScript", "Firebase", "Firestore Rules", "Vitest"],
         "meta": [
-            ("形態", "チーム開発（3名）"),
+            ("形態", "チーム開発（3名）。サークルの創設者・代表として発起"),
             ("期間", "2026年8月〜11月"),
             ("利用者", "大学サークルの部員（代表・会計・幹部・一般部員・卒業生・ゲスト）"),
             ("規模", "コミット 約140・TypeScript 約3.5万行"),
@@ -197,10 +197,9 @@ WORKS = [
             "部員の個人情報（連絡先）も扱うため、権限設計を最初に固めることを重視しました。",
         ],
         "role": [
-            "権限マトリクス（7ロール × 操作）の設計と、UI・API・Firestore Security Rules への反映",
-            "経費精算の状態機械（5段階）と内部統制ルールの実装",
-            "Security Rules のテスト（Firebase Emulator）",
-            "※ 担当範囲の詳細はチームでの分担に合わせて記載してください",
+            "サークルの創設者・代表（2024年9月〜2026年9月）として、運営の困りごとを洗い出し、アプリ化を発起",
+            "代表として、権限（7ロール）や経費の承認フローなど、運営ルールそのものを要件として決定",
+            "開発チーム（3名）の一員として設計・実装（コミットの約半数を担当）",
         ],
         "stack": [
             ("フロント", "Next.js（App Router）/ React 19 / TypeScript / Tailwind CSS / Radix UI / react-hook-form + Zod"),
