@@ -453,3 +453,56 @@ h2, h3 { font-family: var(--f-body); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+/* ------------------------------------------------------------ 案内役（人物・カワウソ・ペンギン）
+   線画は assets/img/guide/（tools/guides.py で切り出し）。吹き出しはイラストの左右どちらかに付く。 */
+.guide { display: flex; align-items: flex-end; gap: 2px; pointer-events: none; user-select: none; }
+.guide img { display: block; width: auto; height: 140px; flex: none; }
+.g-otter img, .g-penguin img { height: 108px; }
+.bubble { position: relative; flex: none; align-self: flex-start; margin-top: 4px; padding: 8px 14px; background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 3px 3px 0 var(--ink); font-size: 14px; line-height: 1.55; white-space: nowrap; transform: rotate(-2deg); }
+.bubble::before, .bubble::after { content: ""; position: absolute; top: 18px; border: 9px solid transparent; }
+.say-left .bubble::before { right: -19px; border-left-color: var(--ink); }
+.say-left .bubble::after { right: -15px; border-left-color: #fff; }
+.say-right .bubble { transform: rotate(2deg); }
+.say-right .bubble::before { left: -19px; border-right-color: var(--ink); }
+.say-right .bubble::after { left: -15px; border-right-color: #fff; }
+
+.g-head { margin: -24px 0 -40px auto; }
+.g-hero { margin-top: 26px; }
+.stats-wrap { position: relative; max-width: var(--wrap); margin: 0 auto; }
+.g-stats { position: absolute; right: calc(var(--gutter) + 10px); top: -74px; z-index: 1; transform: rotate(4deg); }
+.g-stats img { height: 98px; }
+.about-side { flex: 1 1 340px; max-width: 420px; }
+.about-side .name-card { max-width: none; }
+.g-about { margin: 34px 0 0 18px; }
+.g-post-a { position: absolute; left: -112px; bottom: -14px; }
+.g-post-a img { height: 120px; }
+.g-post-b { position: absolute; right: -60px; bottom: -26px; transform: rotate(1deg); }
+.g-post-b img { height: 118px; }
+.g-footer { justify-content: center; margin-bottom: 12px; }
+.g-footer img { height: 64px; }
+.case-sec .g-head { margin-bottom: -24px; }
+.case-sec .g-person img { height: 120px; }
+.case-sec .g-otter img, .case-sec .g-penguin img { height: 96px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .guide img { opacity: 0; transform: translateY(14px); transition: opacity .5s ease-out, transform .6s cubic-bezier(.2, 1.6, .4, 1); }
+  .js .guide .bubble { opacity: 0; scale: .6; transition: opacity .3s ease-out .35s, scale .4s cubic-bezier(.2, 1.6, .4, 1) .35s; }
+  .js .guide.is-drawn img { opacity: 1; transform: none; }
+  .js .guide.is-drawn .bubble { opacity: 1; scale: 1; }
+}
+@media (max-width: 900px) {
+  .g-post-a { display: none; }
+  .g-post-b { position: static; justify-content: flex-end; margin: 18px -8px -16px 0; }
+}
+@media (max-width: 700px) {
+  .guide img { height: 108px; }
+  .g-otter img, .g-penguin img { height: 86px; }
+  .bubble { font-size: 13px; padding: 6px 11px; }
+  .g-head { margin: 0 0 -20px auto; }
+  .g-stats { top: -60px; right: 14px; }
+  .g-stats img { height: 74px; }
+  .about-side { max-width: none; }
+  .g-about { margin-top: 26px; }
+  .g-footer img { height: 52px; }
+}
